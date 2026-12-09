@@ -11,44 +11,53 @@
 </style><link rel="stylesheet" href="responsive.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="./"><img src="revise-logo.svg" alt="" width="24" height="24">Revise Zambia</a><nav><a href="#official">Official sources</a></nav></header>
+<header class="top"><a class="brand" href="./"><img src="revise-logo.svg" alt="" width="24" height="24">Revise Zambia</a><nav aria-label="Site"><a href="#updates">Education updates</a><a href="#official">Official sources</a></nav></header>
 <main>
 <section class="hero">
-<div><span class="label">Grade 12 starter library</span><h1>Find what to revise next.</h1><p>Open a practice sheet or find an official exam resource. No student account needed.</p><a class="btn gold" href="#library">Browse the library</a></div>
+<div><span class="label">Revision for Zambian learners</span><h1>Find what to revise next.</h1><p>Open a practice sheet or find an official exam resource. No student account needed.</p><a class="btn gold" href="#library">Browse the library</a></div>
 <svg class="illustration" viewBox="0 0 310 245" aria-hidden="true"><defs><pattern id="d" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#729d83"/></pattern></defs><circle cx="164" cy="121" r="112" fill="#295648"/><path fill="url(#d)" d="M196 12h114v228H196z"/><rect x="61" y="42" width="137" height="169" rx="17" fill="#9ec6a9" transform="rotate(-13 130 125)"/><rect x="110" y="37" width="137" height="182" rx="16" fill="#fff4cc" transform="rotate(9 180 128)"/><path d="m143 84 61 10m-66 11 60 10m-65 12 41 7" stroke="#74917a" stroke-width="7" stroke-linecap="round"/><circle cx="218" cy="176" r="35" fill="#fbd36f"/><path d="m203 176 10 10 20-23" fill="none" stroke="#173e34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </section>
 <section id="library" class="sec" aria-labelledby="library-title">
-<h2 id="library-title">Practice library</h2><p class="sub">Original revision sheets. These are not official ECZ exam papers.</p>
-<div class="filters"><label for="q">Find a topic<input id="q" placeholder="Try algebra or energy" type="search" autocomplete="off"></label><label for="subject">Subject<select id="subject"><option value="">All subjects</option><option>Mathematics</option><option>English</option><option>Science</option></select></label></div>
+<h2 id="library-title">Practice library</h2><p class="sub">Browse by grade, form or subject. The first practice sheets are for Grade 12; other levels can still use the official syllabus links.</p>
+<div class="filters"><label for="level">Grade or form<select id="level"><option value="">All levels</option><optgroup label="Grades (includes older secondary grades)"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></optgroup><optgroup label="Secondary forms (2023 curriculum)"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option><option>Form 5</option><option>Form 6</option></optgroup></select></label><label for="q">Find a topic<input id="q" placeholder="Try algebra or energy" type="search" autocomplete="off"></label><label for="subject">Subject<select id="subject"><option value="">All subjects</option><option>Mathematics</option><option>English</option><option>Science</option></select></label></div>
 <div class="results"><p id="count" class="count" role="status">3 resources</p><button type="button" class="reset" id="reset-filters" hidden>Clear filters</button></div>
 <div id="resources" class="grid">
-<article class="card" data-subject="Mathematics"><span class="tag">Grade 12 · Mathematics</span><h3>Algebra and percentages</h3><p>Equations, factorisation and a price-change problem.</p><a class="btn outline" href="math.html">Open Mathematics sheet</a></article>
-<article class="card" data-subject="English"><span class="tag">Grade 12 · English</span><h3>Reading and summary</h3><p>Find evidence, make an inference and write a concise summary.</p><a class="btn outline" href="english.html">Open English sheet</a></article>
-<article class="card" data-subject="Science"><span class="tag">Grade 12 · Science</span><h3>Energy and electricity</h3><p>Practise power, energy and series-circuit calculations.</p><a class="btn outline" href="science.html">Open Science sheet</a></article>
-</div><p id="empty" hidden>No sheets match. Try another topic or choose All subjects.</p>
+<article class="card" data-level="Grade 12" data-subject="Mathematics"><span class="tag">Grade 12 · Mathematics</span><h3>Algebra and percentages</h3><p>Equations, factorisation and a price-change problem.</p><a class="btn outline" href="math.html">Open Mathematics sheet</a></article>
+<article class="card" data-level="Grade 12" data-subject="English"><span class="tag">Grade 12 · English</span><h3>Reading and summary</h3><p>Find evidence, make an inference and write a concise summary.</p><a class="btn outline" href="english.html">Open English sheet</a></article>
+<article class="card" data-level="Grade 12" data-subject="Science"><span class="tag">Grade 12 · Science</span><h3>Energy and electricity</h3><p>Practise power, energy and series-circuit calculations.</p><a class="btn outline" href="science.html">Open Science sheet</a></article>
+</div><p id="empty" hidden>No practice sheets match yet. Try another filter or <a href="https://www.edu.gov.zm/?page_id=8082">browse the official syllabi</a>.</p>
 </section>
-<section class="sources" id="official"><p class="eyebrow">Official source</p><h2>Examinations Council of Zambia</h2><p>For official specimen papers, use ECZ’s Guidelines &amp; Circulars page. Past exam papers are not re-hosted here.</p><a class="btn outline" href="https://www.exams-council.org.zm/guidlines/" rel="noreferrer">Open ECZ resources</a></section>
+<section id="updates" class="sec" aria-labelledby="updates-title">
+<h2 id="updates-title">Education updates</h2><p class="sub">Short summaries of official notices from Zambia’s Ministry of Education.</p>
+<div class="grid">
+<article class="card"><span class="tag">11 November 2026 · Curriculum</span><h3>A-level education announced</h3><p>The Ministry announced A-level education under the 2023 curriculum. Its notice lists Grade 12 graduates from 2024, 2025 and 2026 among those eligible for the first intake.</p><a class="btn outline" href="https://www.edu.gov.zm/?p=10772">Read the A-level notice</a></article>
+<article class="card"><span class="tag">Curriculum guide</span><h3>Why grades and forms both appear</h3><p>Zambia is introducing the 2023 curriculum in phases. It uses forms at secondary level, so we keep the grade or form printed on each resource.</p><a class="btn outline" href="https://www.edu.gov.zm/?p=6801">Read the rollout notice</a></article>
+</div><p><a href="https://www.edu.gov.zm/">More Ministry of Education news</a></p>
+</section>
+<section class="sources" id="official"><p class="eyebrow">Official source</p><h2>Examinations Council of Zambia</h2><p>For official specimen papers, use ECZ’s Guidelines &amp; Circulars page. Past exam papers are not re-hosted here.</p><a class="btn outline" href="https://www.exams-council.org.zm/guidlines/" rel="noreferrer">Open ECZ resources</a><a class="btn outline" href="https://www.edu.gov.zm/?page_id=8082">Browse Ministry syllabi</a></section>
 </main>
 <footer><strong>Revise Zambia</strong> · A Dreambolt project. Independent of ECZ.</footer>
 <script>
 const q=document.querySelector('#q'), subject=document.querySelector('#subject');
+const level=document.querySelector('#level');
 const rows=[...document.querySelectorAll('#resources article')];
 function filter(){
  const term=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
  let n=0;
  for(const row of rows){
-  const show=(!subject.value||row.dataset.subject===subject.value)&&term.every(word=>row.textContent.toLowerCase().includes(word));
+  const show=(!level.value||row.dataset.level===level.value)&&(!subject.value||row.dataset.subject===subject.value)&&term.every(word=>row.textContent.toLowerCase().includes(word));
   row.hidden=!show;
   if(show)n++;
  }
  document.querySelector('#count').textContent=n+' '+(n===1?'resource':'resources');
  document.querySelector('#empty').hidden=n!==0;
- reset.hidden=!q.value&&!subject.value;
+ reset.hidden=!q.value&&!subject.value&&!level.value;
 }
 const reset=document.querySelector('#reset-filters');
-reset.addEventListener('click',()=>{q.value='';subject.value='';filter();q.focus();});
+reset.addEventListener('click',()=>{q.value='';subject.value='';level.value='';filter();q.focus();});
 q.addEventListener('input',filter);
 subject.addEventListener('change',filter);
+level.addEventListener('change',filter);
 filter();
 </script>
 </body>

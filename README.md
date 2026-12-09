@@ -9,3 +9,7 @@ Only the owner publishes materials by updating the site source. To add a paper y
 - When setting up the app, keep preview access restricted until the owner approves public access and the hosting log and publication-rights checks are complete.
 - Once access is configured, set the web app's static mapping for / to the repository's dist directory, and reload that app only. Confirm its homepage, practice pages and SVG mark. Do not point the static mapping at the repository root.
 - Reference: https://help.pythonanywhere.com/pages/HostingAStaticSite/
+
+### Education updates and learning levels
+
+Edit the dated Ministry cards in `dist/index.html`. Write brief summaries in your own words and link directly to the official notice. Label each resource with the grade or form printed on it, using the matching `data-level`. Do not retag older papers as aligned to the 2023 curriculum without verifying the syllabus.

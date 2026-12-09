@@ -38,3 +38,9 @@ button,.btn,.home,summary{min-height:44px}
  .sheet ol{padding-left:1.35rem}
 }
 @media print{.sheet main{width:100%}.sheet details{background:transparent}}
+
+.top nav{display:flex;gap:.35rem 1rem;flex-wrap:wrap}
+.filters{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}
+#updates,#official{scroll-margin-top:1rem}
+#updates .tag{overflow-wrap:anywhere}
+@media(max-width:650px){.filters{grid-template-columns:1fr}.top nav a{font-size:.85rem}}
