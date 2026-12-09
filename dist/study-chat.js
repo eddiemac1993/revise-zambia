@@ -9,14 +9,14 @@
     const n = x => new Intl.NumberFormat('en-ZM',{maximumFractionDigits:6}).format(x);
     if (percent) {
       const p = Number(percent[1]), a = Number(percent[3]), money = percent[2] ? 'K' : '';
-      return [n(p)+'% means '+n(p)+' out of 100.\n1. Divide '+n(p)+' by 100 to get '+n(p/100)+'.\n2. Multiply '+money+n(a)+' by '+n(p/100)+'.\nAnswer: '+money+n(a*p/100)+'.'];
+      return [n(p)+'% means '+n(p)+' out of 100.\n1. Divide '+n(p)+' by 100 to get '+n(p/100)+'.\n2. Multiply '+money+n(a)+' by '+n(p/100)+'.\nAnswer: '+money+n(a*p/100)+'.',null,null,'percentages'];
     }
-    if (/\b(?:ecz|timetable|exam news|exam updates)\b/.test(q)) return ['Check ECZ’s own notices for timetables, registration and circulars. Our practice papers are not official ECZ papers.','Official ECZ guidance',base];
-    if (/\b(?:papers?|download|mock|worksheets?)\b/.test(q)) return ['Open the Grade 6 Maths mock and choose Print or save → Save as PDF. It’s an original practice paper, not an official past paper.','Open the Grade 6 Maths mock','/grade-6-mock.html'];
-    if (/\b(?:fractions?|denominators?)\b/.test(q)) return ['For adding fractions, find a common denominator first.\nExample: 1/2 + 1/4. Rewrite 1/2 as 2/4, then add 2/4 + 1/4 = 3/4.\nTry it: what would you rewrite 1/3 as if the denominator were 6?'];
-    if (/\b(?:percent|percentage|percentages)\b/.test(q)) return ['To find a percentage of an amount, divide the percentage by 100, then multiply by the amount. Try “What is 15% of K240?” to see the steps with numbers.'];
-    if (/\b(?:algebra|equation)\b/.test(q)) return ['To find the unknown, keep both sides of the equation balanced. For 2x + 3 = 11, subtract 3 from both sides, then divide both sides by 2. Try checking the result in the original equation.','Practise in the Form 1 Paper Builder','/paper-builder.html'];
-    return ['I don’t have an answer for that yet. I can help with percentages, adding fractions, basic algebra, or finding practice papers and ECZ guidance. Try one of the examples, or ask your teacher about this question.'];
+    if (/\b(?:ecz|timetable|exam news|exam updates)\b/.test(q)) return ['Check ECZ’s own notices for timetables, registration and circulars. Our practice papers are not official ECZ papers.','Official ECZ guidance',base,'exam_guidance'];
+    if (/\b(?:papers?|download|mock|worksheets?)\b/.test(q)) return ['Open the Grade 6 Maths mock and choose Print or save → Save as PDF. It’s an original practice paper, not an official past paper.','Open the Grade 6 Maths mock','/grade-6-mock.html','practice_papers'];
+    if (/\b(?:fractions?|denominators?)\b/.test(q)) return ['For adding fractions, find a common denominator first.\nExample: 1/2 + 1/4. Rewrite 1/2 as 2/4, then add 2/4 + 1/4 = 3/4.\nTry it: what would you rewrite 1/3 as if the denominator were 6?',null,null,'fractions'];
+    if (/\b(?:percent|percentage|percentages)\b/.test(q)) return ['To find a percentage of an amount, divide the percentage by 100, then multiply by the amount. Try “What is 15% of K240?” to see the steps with numbers.',null,null,'percentages'];
+    if (/\b(?:algebra|equation)\b/.test(q)) return ['To find the unknown, keep both sides of the equation balanced. For 2x + 3 = 11, subtract 3 from both sides, then divide both sides by 2. Try checking the result in the original equation.','Practise in the Form 1 Paper Builder','/paper-builder.html','algebra'];
+    return ['I don’t have an answer for that yet. I can help with percentages, adding fractions, basic algebra, or finding practice papers and ECZ guidance. Try one of the examples, or ask your teacher about this question.',null,null,'unanswered'];
   }
   const host = document.createElement('div');
   host.id = 'rz-study-chat';
@@ -29,7 +29,7 @@
   + '.log{overflow:auto;overscroll-behavior:contain;min-height:0;padding:12px}.bubble{white-space:pre-line;overflow-wrap:anywhere;border:1px solid #dce9df;border-radius:13px;margin:0 22px 9px 0;padding:9px 11px;background:white}.bubble.mine{margin:0 0 9px 22px;background:#dcefe3}.bubble a{display:block;margin-top:5px;color:#14563e;font-weight:700}'
   + '.chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}.chips button{background:#edf6ee;border:1px solid #b2caba;border-radius:12px;padding:5px 9px;color:#173e34;font-size:.85rem;text-align:left}'
   + 'form{background:white;border-top:1px solid #dce9df;padding:9px 12px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}label,form small{grid-column:1/-1}label{font-size:.85rem;font-weight:700}form small{font-size:.78rem}input{width:100%;min-width:0;height:44px;padding:7px 9px;border:1px solid #7f9e8b;border-radius:9px}form button{background:#173e34;color:white;border:0;border-radius:9px;padding:0 12px;font-weight:700}@media(max-width:650px){.launch{bottom:calc(68px + env(safe-area-inset-bottom,0px))}}@media print{:host{display:none!important}}'
-  + '</style><button class="launch" type="button" aria-haspopup="dialog">◌&nbsp; Ai Chat</button><dialog aria-labelledby="rz-chat-title"><header><div><strong id="rz-chat-title">Ai Chat</strong><small>Built-in study help · Live AI is off</small></div><button class="close" type="button" autofocus>Close</button></header><div class="log"><div class="bubble">Hi! Ask about percentages, fractions, algebra or finding exam practice. This starter chat uses built-in explanations, not live AI.</div><div class="chips" aria-label="Try an example"></div><div role="log" aria-label="Ai Chat messages" aria-live="polite"></div></div><form autocomplete="off"><label for="rz-q">Your study question</label><input id="rz-q" required maxlength="300" placeholder="e.g. What is 15% of K240?" aria-describedby="rz-note"><button type="submit">Send</button><small id="rz-note">Questions stay in this tab. Don’t enter personal details.</small></form></dialog>';
+  + '</style><button class="launch" type="button" aria-haspopup="dialog">◌&nbsp; Ai Chat</button><dialog aria-labelledby="rz-chat-title"><header><div><strong id="rz-chat-title">Ai Chat</strong><small>Built-in study help · Live AI is off</small></div><button class="close" type="button" autofocus>Close</button></header><div class="log"><div class="bubble">Hi! Ask about percentages, fractions, algebra or finding exam practice. This starter chat uses built-in explanations, not live AI.</div><div class="chips" aria-label="Try an example"></div><div role="log" aria-label="Ai Chat messages" aria-live="polite"></div></div><form autocomplete="off"><label for="rz-q">Your study question</label><input id="rz-q" required maxlength="300" placeholder="e.g. What is 15% of K240?" aria-describedby="rz-note"><button type="submit">Send</button><small id="rz-note">Question text stays in this tab. Only topic and optional feedback totals are counted once enabled. Don’t enter personal details.</small></form></dialog>';
   document.body.append(host);
   const dialog=root.querySelector('dialog'), launcher=root.querySelector('.launch'), input=root.querySelector('input');
   const messages=root.querySelector('[role=log]'), scroll=root.querySelector('.log');
@@ -39,13 +39,33 @@
     if(url){const a=document.createElement('a');a.textContent=label;a.href=url;p.append(a);}
     messages.append(p);
     while(messages.children.length>24) messages.firstElementChild.remove();
+    return p;
   }
-  function ask(t) {
+  function track(code) {
+    return fetch('/api/chat-count',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:code}).then(r=>r.status===204).catch(()=>false);
+  }
+  function ask(t, count=true) {
     if(!t)return;
-    const [reply,label,url]=answer(t);message(t,true);message(reply,false,label,url);
+    const [reply,label,url,topic]=answer(t);message(t,true);const bubble=message(reply,false,label,url);
+    if(count) {
+      void track(topic);
+      const votes=document.createElement('div');votes.className='chips';votes.setAttribute('aria-label','Was this answer helpful?');
+      [['Helpful','helpful'],['Needs improvement','needs_improvement']].forEach(([label,code])=>{
+        const b=document.createElement('button');b.type='button';b.textContent=label;
+        b.addEventListener('click',async()=>{
+          votes.querySelectorAll('button').forEach(button=>button.disabled=true);
+          const saved=await track(code);
+          const status=document.createElement('small');status.setAttribute('role','status');
+          status.textContent=saved?(code==='helpful'?'Thanks! Glad it helped.':'Thanks. Try asking in another way, or try a topic above.'):'Feedback wasn’t saved. You can still ask another question.';
+          votes.replaceChildren(status);
+        });
+        votes.append(b);
+      });
+      bubble.append(votes);
+    }
     scroll.scrollTop=scroll.scrollHeight;
   }
-  examples.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>ask(t));root.querySelector('.chips').append(b);});
+  examples.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>ask(t,false));root.querySelector('.chips').append(b);});
   launcher.onclick=()=>dialog.showModal();
   root.querySelector('.close').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>launcher.focus());
