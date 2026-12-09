@@ -6,15 +6,19 @@
 <meta name="description" content="A low-data revision library for Zambian learners.">
 <title>Revise Zambia | Study library</title>
 <link rel="icon" type="image/svg+xml" href="revise-logo.svg">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="app-icon-180.png">
+<meta name="theme-color" content="#173e34">
 <style>
 :root{--ink:#182c27;--pine:#173e34;--mint:#e6f2e9;--gold:#fbd36f;--line:#dce5de;--muted:#4d645b;--paper:#f7f9f6}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}a{color:#205b49;text-underline-offset:.25em}button,input,select{font:inherit}header,main,footer{width:min(1120px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:19px 0}.brand{display:inline-flex;align-items:center;gap:.65rem;padding:.52rem .85rem;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:1.05rem;font-weight:750;color:var(--ink);text-decoration:none}.brand img{width:24px;height:24px;flex:none}.top nav a{padding:.45rem 0;font-size:.94rem}.hero{border-radius:28px;background:var(--pine);color:#fff;padding:clamp(24px,5vw,68px);display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:24px;overflow:hidden}.label,.tag{font-size:.875rem;font-weight:750}.label{color:#c3e5ce;text-transform:uppercase;letter-spacing:.09em}.hero h1{font-size:clamp(2.1rem,6.4vw,4.6rem);line-height:1.04;margin:.24em 0 .3em;letter-spacing:-.05em}.hero p{max-width:33rem;color:#d7e9dc;margin:0 0 1.25em}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:.55rem .9rem;background:var(--pine);color:white;border-radius:9px;text-decoration:none;font-weight:700;border:1px solid transparent}.gold{background:var(--gold);color:#233125}.outline{background:white;color:var(--pine);border-color:#a8c2b4}.illustration{width:100%;max-width:330px;justify-self:center}.sec{padding:38px 0 8px}.sec h2,.sources h2{margin:0;font-size:clamp(1.55rem,4vw,2.15rem);letter-spacing:-.035em}.sub{margin:.3rem 0 1.25rem;color:var(--muted)}.filters{display:grid;grid-template-columns:2fr 1fr;gap:12px}.filters label{font-weight:700}.filters input,.filters select{display:block;width:100%;margin-top:.35rem;min-height:46px;padding:.65rem .7rem;color:var(--ink);background:white;border:1px solid #aebfb6;border-radius:9px}.count{margin:1rem 0 .65rem;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.card,.sources{border:1px solid var(--line);border-radius:15px;background:white;padding:21px}.card{display:flex;flex-direction:column;align-items:flex-start}.tag{padding:.23rem .52rem;border-radius:7px;background:var(--mint);color:#295742}.card h3{line-height:1.2;margin:.85rem 0 .45rem}.card p{color:var(--muted);margin:0 0 1rem}.card a{margin-top:auto}.sources{margin:30px 0}.sources p{max-width:68ch}.sources .eyebrow{color:#49665a;font-weight:750;font-size:.875rem;letter-spacing:.07em;text-transform:uppercase;margin:0}.sources h2{margin:.15rem 0}.sources a{margin:.25rem .55rem .25rem 0}footer{padding:0 0 30px;color:var(--muted);font-size:.93rem}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bf7900;outline-offset:3px}[hidden]{display:none!important}@media(max-width:650px){.hero{grid-template-columns:1fr}.illustration{display:none}.filters{grid-template-columns:1fr}.top{gap:.5em}.brand{font-size:1rem}}
+.hero-actions{display:flex;gap:.6rem;flex-wrap:wrap}.hero-actions button{cursor:pointer}.hero-actions button:focus-visible{outline:3px solid #fbd36f;outline-offset:3px}.install-help{margin:.8rem 0 0;padding:.8rem;background:#fff;color:#173e34;border-radius:.7rem;max-width:38ch}.install-help li+li{margin-top:.35rem}
 </style><link rel="stylesheet" href="responsive.css">
 </head>
 <body>
 <header class="top"><a class="brand" href="./"><img src="revise-logo.svg" alt="" width="24" height="24">Revise Zambia</a><nav aria-label="Site"><a href="maths.html">Maths pathway</a><a href="paper-builder.html">Build a paper</a><a href="tutor.html">Study tutor</a><a href="#updates">Education updates</a><a href="#official">Official sources</a></nav></header>
 <main>
 <section class="hero">
-<div><span class="label">Revision for Zambian learners</span><h1>Find what to revise next.</h1><p>Open a practice sheet or find an official exam resource. No student account needed.</p><a class="btn gold" href="#library">Browse the library</a></div>
+<div><span class="label">Revision for Zambian learners</span><h1>Find what to revise next.</h1><p>Open a practice sheet or find an official exam resource. No student account needed.</p><div class="hero-actions"><a class="btn gold" href="#library">Browse the library</a><button type="button" class="btn outline" id="install-app" aria-controls="install-help" aria-expanded="false">Install app</button></div><ul id="install-help" class="install-help" hidden><li><strong>Android:</strong> In Chrome, open the ⋮ menu and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li><li><strong>iPhone/iPad:</strong> Open this site in Safari. Tap <strong>Share → Add to Home Screen</strong> and, if shown, turn on <strong>Open as Web App</strong>.</li><li><strong>Computer:</strong> In Chrome or Edge, use the install icon in the address bar or look under the browser’s app menu.</li></ul></div>
 <svg class="illustration" viewBox="0 0 310 245" aria-hidden="true"><defs><pattern id="d" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#729d83"/></pattern></defs><circle cx="164" cy="121" r="112" fill="#295648"/><path fill="url(#d)" d="M196 12h114v228H196z"/><rect x="61" y="42" width="137" height="169" rx="17" fill="#9ec6a9" transform="rotate(-13 130 125)"/><rect x="110" y="37" width="137" height="182" rx="16" fill="#fff4cc" transform="rotate(9 180 128)"/><path d="m143 84 61 10m-66 11 60 10m-65 12 41 7" stroke="#74917a" stroke-width="7" stroke-linecap="round"/><circle cx="218" cy="176" r="35" fill="#fbd36f"/><path d="m203 176 10 10 20-23" fill="none" stroke="#173e34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </section>
 <section id="library" class="sec" aria-labelledby="library-title">
@@ -59,6 +63,26 @@ q.addEventListener('input',filter);
 subject.addEventListener('change',filter);
 level.addEventListener('change',filter);
 filter();
+</script>
+<script>
+(() => {
+ const button=document.getElementById('install-app'), help=document.getElementById('install-help');
+ const standalone=window.matchMedia('(display-mode: standalone)');
+ let pending=null, installed=false;
+ function sync(){button.hidden=installed||standalone.matches||navigator.standalone===true;if(button.hidden){help.hidden=true;button.setAttribute('aria-expanded','false');}}
+ function fallback(){help.hidden=!help.hidden;button.setAttribute('aria-expanded',String(!help.hidden));}
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pending=e;});
+ window.addEventListener('appinstalled',()=>{pending=null;installed=true;sync();});
+ standalone.addEventListener?.('change',sync);
+ button.addEventListener('click',async()=>{
+   if(!pending){fallback();return}
+   const event=pending;pending=null;button.disabled=true;
+   try{await event.prompt();const choice=await event.userChoice;if(choice?.outcome==='accepted'){installed=true;sync();}}
+   catch{if(help.hidden)fallback();}
+   finally{button.disabled=false;}
+ });
+ sync();
+})();
 </script>
 </body>
 </html>
