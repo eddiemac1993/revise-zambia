@@ -60,6 +60,8 @@ body.tutor main{width:min(1050px,calc(100% - 32px));max-width:none}
 const form=document.querySelector('#tutor-form'), statusBox=document.querySelector('#status');
 const button=document.querySelector('#ask'), question=document.querySelector('#question');
 const answer=document.querySelector('#answer'), reply=document.querySelector('#reply');
+const paperQuestion=new URLSearchParams(location.hash.slice(1)).get('study');
+if(paperQuestion && paperQuestion.length<=600){question.value=paperQuestion;history.replaceState(null,'',location.pathname+location.search);}
 const off='AI answers aren’t switched on for this preview yet. You can still use the practice sheets.';
 fetch('./api/tutor',{cache:'no-store'}).then(r=>r.json()).then(({enabled})=>{
  form.hidden=!enabled; statusBox.textContent=enabled?'Ask one school question at a time.':off;

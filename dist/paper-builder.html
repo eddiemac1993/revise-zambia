@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Paper Builder | Revise Zambia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f2;color:#152d25;font:16px/1.5 system-ui,sans-serif}main{max-width:960px;width:calc(100% - 28px);margin:1rem auto 3rem}h1,h2,h3,p{margin:0 0 .65rem}h1{font-size:clamp(2rem,6vw,3.45rem);line-height:1.05;letter-spacing:-.045em}.hero{padding:clamp(1.2rem,5vw,3rem);background:#183c32;color:#fff;border-radius:22px;margin:.75rem 0 1rem}.hero p{color:#dfefe5}.label{display:inline-block;background:#ffe1a0;color:#27372c;font-weight:750;padding:.25rem .65rem;border-radius:999px;margin:0 0 .85rem}.panel,li.question{background:white;border:1px solid #d2dfd6;border-radius:14px;padding:1.05rem;margin:0 0 .85rem}.actions{display:flex;gap:.5rem;flex-wrap:wrap}button,a.button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;border-radius:8px;padding:.55rem .85rem;text-decoration:none;cursor:pointer;border:1px solid #244c3e;color:#174332;background:white}button.primary{background:#204d3c;color:white}label{font-weight:650}select{font:inherit;min-height:44px;max-width:100%;padding:.4rem;border:1px solid #758f81;border-radius:8px;margin:.35rem 0 .75rem;width:100%;background:white;color:inherit}a{color:#135d45;text-underline-offset:3px}.small{color:#405e51;font-size:.93rem}.question-list{padding:0;list-style:none}.question-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem}.question summary{min-height:44px;cursor:pointer;font-weight:750;padding:.55rem 0}.track{display:flex;align-items:center;min-height:44px;gap:.45rem}:focus-visible{outline:3px solid #9b5700;outline-offset:3px}[hidden]{display:none!important}@media(max-width:520px){.actions>*{width:100%}.panel,li.question{padding:.85rem}}
+</style>
+<main>
+<a href="https://revisezambia.pythonanywhere.com/#library">Revise Zambia library</a>
+<header class="hero"><span class="label">Form 1 · Mathematics I</span><h1>Build a practice paper</h1><p>Try a mixed-topic paper, check your work, then generate a fresh paper on a topic you found difficult.</p></header>
+<section class="panel" aria-labelledby="builder"><h2 id="builder">Choose what to practise</h2>
+<p class="small">Original questions on selected Form 1 topics from the <a href="https://www.edu.gov.zm/wp-content/uploads/2025/04/MATHEMATICS-O-LEVEL-FORMS-1-4.pdf">Ministry’s Mathematics I syllabus</a>. These are not official ECZ papers or a full syllabus assessment.</p>
+<label for="mode">Paper type</label><select id="mode"><option value="mixed">Mixed-topic paper</option><option>Integers</option><option>Sets</option><option>Algebra</option><option>Angles</option></select>
+<div class="actions"><button id="generate" class="primary">Generate practice paper</button><button id="focus" hidden>Practise a topic I marked</button></div></section>
+<section id="result" hidden aria-labelledby="paper-title"><div class="panel">
+<h2 id="paper-title">Your practice paper</h2><p id="summary" role="status"></p>
+<div class="actions"><button id="paper" class="primary">Download question paper (PDF)</button><button id="guide">Download marking guide (PDF)</button><button id="share" hidden>Share question paper</button></div></div>
+<div id="questions"></div></section>
+<p class="small">No account or saved progress. Downloads can be shared or printed. The AI tutor, when available, opens with the selected question; nothing is sent until you choose to submit it there.</p>
+<noscript><p>This paper builder needs JavaScript for question and PDF generation.</p></noscript>
+</main>
+<script>
+const topics=['Integers','Sets','Algebra','Angles'];
+const choose=(n,r)=>Math.floor(r()*n);
+function makePaper(mode,r=Math.random){
+ const names=mode==='mixed'?topics:Array(4).fill(mode);if(!names.every(x=>topics.includes(x)))throw Error('Unknown topic');
+ const generators={
+ Integers:(k)=>{const a=5+k,b=3+2*k,c=2+k;return [
+   [2,'Calculate -'+a+' + '+b+'.','Subtract the magnitudes with the correct sign (1). Answer: '+(b-a)+' (1).'],
+   [5,'A tank level is '+a+' cm below a reference line. It rises by '+b+' cm, then falls by '+c+' cm. Write the starting level as an integer, find the level after the rise, then find the final level.','Start at -'+a+' cm (1). After the rise: -'+a+' + '+b+' = '+(b-a)+' cm (2). Final: '+(b-a)+' - '+c+' = '+(b-a-c)+' cm (2).']];},
+ Sets:(k)=>{const a=k+2,b=k+4,c=k+6,d=k+8;return [
+   [2,'Let A = {'+a+', '+b+'} and B = {'+b+', '+c+'}. List the elements in both sets.','Identify the common element '+b+' (1). Write the intersection as {'+b+'} (1).'],
+   [5,'Let P = {'+a+', '+b+', '+c+'} and Q = {'+b+', '+c+', '+d+'}. List the elements in either set, in both sets, and in P but not Q.','Union = {'+a+', '+b+', '+c+', '+d+'} (2). Intersection = {'+b+', '+c+'} (2). P minus Q = {'+a+'} (1).']];},
+ Algebra:(k)=>{const a=k+3,b=k+6,c=k+2;return [
+   [2,'Simplify '+a+'x + '+b+'x.','Add the coefficients: '+a+' + '+b+' = '+(a+b)+' (1). Answer: '+(a+b)+'x (1).'],
+   [5,'A school buys '+a+' exercise books at Kx each and '+b+' more at the same price. Write and simplify the expression for the total cost. Evaluate it when x = '+c+'.','Write '+a+'x + '+b+'x (1). Collect like terms: '+(a+b)+'x (2). Substitute x = '+c+': '+(a+b)+' x '+c+' = K'+((a+b)*c)+' (2).']];},
+ Angles:(k)=>{const a=31+k*3,b=42+k*2;return [
+   [2,'Two angles make a straight line. One is '+a+' degrees. Find the other angle.','Angles on a straight line total 180 degrees (1). 180 - '+a+' = '+(180-a)+' degrees (1).'],
+   [5,'A triangle has angles of '+a+' degrees, '+b+' degrees and x degrees. Find x, then find the exterior angle adjacent to x. Show the angle rules you used.','Angles of a triangle total 180 degrees (1). x = 180 - '+a+' - '+b+' = '+(180-a-b)+' degrees (2). Adjacent angles on a straight line total 180: exterior = '+(a+b)+' degrees (2).']];}
+ };
+ const starter=1+choose(18,r);const short=[],long=[];
+ names.forEach((topic,i)=>{const [a,b]=generators[topic](starter+i);short.push({topic,part:'A',marks:a[0],q:a[1],a:a[2]});long.push({topic,part:'B',marks:b[0],q:b[1],a:b[2]});});
+ const questions=[...short,...long].map((q,i)=>({...q,n:i+1}));return {mode,questions,marks:questions.reduce((a,q)=>a+q.marks,0),minutes:40};
+}
+function pdf(doc,guide){
+ const pageContent=[[],[]];
+ const esc=s=>s.replace(/[\\()]/g,'\\$&').replace(/[^ -~]/g,'?');
+ const wrap=(s,n)=>s.split(' ').reduce((a,w)=>{let i=a.length-1;if(a[i].length+w.length+1>n)a.push(w);else a[i]+=(a[i]?' ':'')+w;return a},['']);
+ function page(i,part){
+  const ops=pageContent[i];let y=790;
+  function line(s,size=11,x=45,bold=false){ops.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf 1 0 0 1 '+x+' '+y+' Tm ('+esc(s)+') Tj ET');y-=size+7}
+  function stroke(){ops.push('0.84 0.88 0.85 RG 45 '+y+' m 550 '+y+' l S 0 0 0 RG');y-=14}
+  line('REVISE ZAMBIA  /  PRACTICE SERIES',11,45,true);
+  line(guide?'Form 1 Mathematics I - marking guide':'Form 1 Mathematics I - practice paper',22,45,true);
+  line((doc.mode==='mixed'?'Mixed topics':doc.mode)+' | 40 minutes | '+doc.marks+' marks');
+  line('Original revision material. Not an official ECZ examination.',10);
+  stroke();
+  if(!guide && !i){line('Instructions',12,45,true);line('Answer all questions. Show your working. Write units where needed.');line('Use the space provided or continue in your exercise book.');y-=8}
+  line('SECTION '+part+'  /  '+(part==='A'?'Short questions (8 marks)':'Structured questions (20 marks)'),13,45,true);
+  for(const q of doc.questions.filter(q=>q.part===part)){
+   wrap(q.n+'. '+q.q+' ['+q.marks+' marks]',88).forEach(s=>line(s)); 
+   if(guide)wrap(q.a,86).forEach(s=>line(s,10,58));
+   else for(let j=0;j<(part==='A'?4:6);j++)stroke();
+   y-=10;
+  }
+  if(y<62)throw Error('Page content does not fit');
+  y=35;line('Revise Zambia  |  '+(guide?'Marking guide':'Question paper')+'  |  Page '+(i+1)+' of 2',9);
+ }
+ page(0,'A');page(1,'B');
+ const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>',
+  ...[5,6].map(n=>'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents '+n+' 0 R >>'),
+  ...pageContent.map(lines=>{const s=lines.join('\n')+'\n';return '<< /Length '+s.length+' >>\nstream\n'+s+'endstream'}),
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];
+ let s='%PDF-1.4\n',offs=['0000000000 65535 f \n'];
+ objs.forEach((o,i)=>{offs.push(String(s.length).padStart(10,'0')+' 00000 n \n');s+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ const pos=s.length;
+ return s+'xref\n0 '+offs.length+'\n'+offs.join('')+'trailer\n<< /Size '+offs.length+' /Root 1 0 R >>\nstartxref\n'+pos+'\n%%EOF\n';
+}
+if(typeof module!=='undefined')module.exports={makePaper,pdf};
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id), marked=new Set();let paper=null;
+ function add(p,tag,txt){const e=document.createElement(tag);e.textContent=txt;p.append(e);return e}
+ function render(){
+  $('result').hidden=false;$('summary').textContent=(paper.mode==='mixed'?'Mixed topics':paper.mode)+' · '+paper.questions.length+' questions · '+paper.minutes+' minutes · '+paper.marks+' marks';
+  const holder=$('questions');holder.replaceChildren();
+  for(const part of ['A','B']){
+   add(holder,'h3',part==='A'?'Section A · Short questions':'Section B · Structured questions');
+   const list=add(holder,'ol','');list.className='question-list';
+   for(const q of paper.questions.filter(x=>x.part===part)){
+    const item=add(list,'li','');item.className='question';const top=add(item,'div','');top.className='question-top';add(top,'strong','Question '+q.n+' · '+q.topic);add(top,'span',q.marks+' marks');add(item,'p',q.q);
+    const details=add(item,'details','');add(details,'summary','Show worked answer');add(details,'p',q.a);
+    const label=add(item,'label','');label.className='track';const box=add(label,'input','');box.type='checkbox';label.append(' Practise '+q.topic.toLowerCase()+' again');
+    box.addEventListener('change',()=>{if(box.checked)marked.add(q.n);else marked.delete(q.n);$('focus').hidden=!marked.size;});
+    const help=add(item,'a','Ask the tutor about this question');help.href='https://revisezambia.pythonanywhere.com/tutor.html#study='+encodeURIComponent(q.q);help.target='_blank';help.rel='noopener noreferrer';
+   }
+  }
+  $('result').scrollIntoView({block:'start'});
+ }
+ function generate(mode){marked.clear();$('focus').hidden=true;paper=makePaper(mode);render()}
+ $('generate').addEventListener('click',()=>generate($('mode').value));
+ $('focus').addEventListener('click',()=>{const counts={};for(const q of paper.questions)if(marked.has(q.n))counts[q.topic]=(counts[q.topic]||0)+1;const best=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];if(best){$('mode').value=best;generate(best)}});
+ const blob=g=>new Blob([pdf(paper,g)],{type:'application/pdf'});
+ const name=g=>'Revise-Zambia-Form-1-'+(g?'Marking-Guide':'Practice-Paper')+'.pdf';
+ function download(g){const u=URL.createObjectURL(blob(g)),a=document.createElement('a');a.href=u;a.download=name(g);a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+ $('paper').onclick=()=>download(false);$('guide').onclick=()=>download(true);
+ $('share').hidden=!navigator.canShare||!navigator.canShare({files:[new File(['%PDF'],name(false),{type:'application/pdf'})]});
+ $('share').onclick=async()=>{try{await navigator.share({files:[new File([blob(false)],name(false),{type:'application/pdf'})]});}catch(e){if(e.name!=='AbortError')download(false);}};
+}
+</script></html>
