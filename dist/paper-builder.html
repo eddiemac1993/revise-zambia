@@ -104,4 +104,4 @@ if(typeof document!=='undefined'){
  $('share').hidden=!navigator.canShare||!navigator.canShare({files:[new File(['%PDF'],name(false),{type:'application/pdf'})]});
  $('share').onclick=async()=>{try{await navigator.share({files:[new File([blob(false)],name(false),{type:'application/pdf'})]});}catch(e){if(e.name!=='AbortError')download(false);}};
 }
-</script></html>
+</script><script src="/study-chat.js" defer></script></html>
