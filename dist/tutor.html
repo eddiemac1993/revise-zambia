@@ -43,8 +43,8 @@ body.tutor main{width:min(1050px,calc(100% - 32px));max-width:none}
 </style>
 <body class="sheet tutor"><main>
 <a class="home" href="./#library"><img src="revise-logo.svg" alt="">Back to the library</a>
-<header class="intro"><span class="badge">Private preview</span><h1>Ask the study tutor</h1><p>Stuck on a school question? Get a hint, a step-by-step explanation, and a quick way to check your work.</p></header>
-<div class="step-grid"><div class="tutor-work"><section class="panel" aria-labelledby="question-title"><span class="eyebrow">1 · Ask</span><h2 id="question-title">Ask a school question</h2><p class="muted">AI can make mistakes. Check important answers with your teacher or textbook.</p>
+<header class="intro"><span class="badge">Private preview</span><h1>Study tutor</h1></header>
+<div class="step-grid"><div class="tutor-work"><section class="panel" aria-labelledby="question-title"><h2 id="question-title">Ask a school question</h2><p class="muted">AI can make mistakes. Check important answers with your teacher or textbook.</p>
 <aside id="privacy">Use only the school question. Don’t include your name, school, phone number, address, or any other private details. When AI answers are enabled, the question is sent to OpenAI.</aside>
 <p id="status" role="status" class="status-box">Checking tutor availability…</p>
 <form id="tutor-form" hidden>
@@ -54,8 +54,8 @@ body.tutor main{width:min(1050px,calc(100% - 32px));max-width:none}
 </form>
 <noscript><p>The tutor needs JavaScript. The practice library is available without it.</p></noscript>
 </section>
-<section class="panel" id="reply" hidden aria-labelledby="answer-title"><span class="eyebrow">2 · Review</span><h2 id="answer-title" tabindex="-1">Tutor’s explanation</h2><p id="answer"></p></section>
-</div><section class="panel example" aria-labelledby="example-title"><span class="eyebrow">Before you ask</span><h2 id="example-title">Try a worked example</h2><p class="muted">A sample explanation, not a live AI answer.</p><details><summary>How do I find 15% of K240?</summary><ol><li>Write 15% as 15 ÷ 100 = 0.15.</li><li>Multiply K240 × 0.15 = K36.</li><li>Check: 10% is K24 and 5% is K12. Together that makes K36.</li></ol></details></section>
+<section class="panel" id="reply" hidden aria-labelledby="answer-title"><h2 id="answer-title" tabindex="-1">Tutor’s explanation</h2><p id="answer"></p></section>
+</div><section class="panel example" aria-labelledby="example-title"><h2 id="example-title">Worked example</h2><p class="muted">A sample explanation, not a live AI answer.</p><details><summary>How do I find 15% of K240?</summary><ol><li>Write 15% as 15 ÷ 100 = 0.15.</li><li>Multiply K240 × 0.15 = K36.</li><li>Check: 10% is K24 and 5% is K12. Together that makes K36.</li></ol></details></section>
 </div></main><script>
 const form=document.querySelector('#tutor-form'), statusBox=document.querySelector('#status');
 const button=document.querySelector('#ask'), question=document.querySelector('#question');

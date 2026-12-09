@@ -18,20 +18,33 @@
 .top{display:grid;grid-template-columns:auto 1fr auto;gap:10px 18px;align-items:center;padding:12px 0}.top nav{justify-content:end;gap:.25rem .9rem}.top nav a{font-weight:650;text-decoration:none}.top nav a:hover{text-decoration:underline}.top .install-button{grid-column:3;grid-row:1;white-space:nowrap;cursor:pointer}.hero{padding:clamp(18px,4vw,46px)}.hero h1{font-size:clamp(1.85rem,5.4vw,3.85rem)}.hero p{margin-bottom:1rem}.hero-actions{align-items:center;gap:.7rem 1rem}.hero-link{color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:.35rem;min-height:44px}.hero .btn{width:auto}.illustration{max-width:240px}.level-picker{border:1px solid var(--line);background:white;border-radius:16px;padding:clamp(12px,3vw,22px);margin-top:14px;scroll-margin-top:12px}.level-picker h2{font-size:clamp(1rem,3vw,1.35rem);line-height:1.25;margin:0 0 .65rem}.level-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}.level-grid a{background:var(--mint);border:1px solid #c5ddd1;border-radius:8px;display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;text-decoration:none;font-weight:750;font-size:.9rem;color:#173e34;padding:.2rem}.level-grid a:hover{background:#d6ebdd}.study-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:.65rem}.study-links a{display:block;min-height:44px;background:white;border:1px solid var(--line);border-radius:12px;padding:.7rem;text-decoration:none}.study-links a:hover strong{text-decoration:underline}.study-links a span{display:block;font-size:.92rem;color:var(--muted)}.card{gap:.15rem}.card p{margin-bottom:.7rem}.card h3{margin:.42rem 0 .15rem}.tag{font-size:.78rem}.filters input::placeholder{font-weight:400}.top a:focus-visible,.level-grid a:focus-visible,.btn:focus-visible{outline:3px solid #bf7900;outline-offset:3px}
 @media(max-width:650px){.top{grid-template-columns:minmax(0,1fr) auto;gap:1px .5rem;padding:.5rem 0}.top .install-button{grid-column:2;font-size:.83rem;padding:.35rem .6rem}.top .brand{border:0;background:transparent;padding:.25rem 0}.brand img{width:23px;height:23px}.top nav{justify-content:space-between;grid-column:1/-1;flex-wrap:wrap;gap:0 .5rem}.top nav a{font-size:.86rem}.hero{border-radius:16px}.hero h1{font-size:clamp(1.72rem,7vw,2.5rem)}.hero-link{font-size:.87rem}.hero .btn{padding-inline:.7rem}.level-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.level-grid a{font-size:.84rem}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:nth-child(2){grid-column:1/-1;grid-row:1}.filters input,.filters select{padding-inline:.45rem}.filters label{font-size:.88rem}.card .btn{width:auto}.sources .btn{margin:.25rem 0}.sec{padding-top:1.6rem}}
 @media(max-width:330px){.hero-actions{gap:.15rem}.hero-link{width:100%}.study-links{grid-template-columns:1fr}}
+.start-panel{background:var(--pine);color:#fff;padding:clamp(16px,3vw,32px);margin-top:6px}.start-panel h1{font-size:clamp(1.65rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 .7em}.start-panel .level-grid a{background:#e5f3e9;border-color:transparent}.start-panel .level-grid a:hover{background:#fbd36f}.quick-start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.quick-start a{border:1px solid var(--line);border-radius:10px;background:white;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;min-height:44px;padding:.55rem .7rem;text-decoration:none;font-weight:700}.quick-start a:hover{text-decoration:underline}.quick-start span{font-size:1.15em;color:#406554}@media(max-width:650px){body.rz-nav-ready .top nav[aria-label=Site]{display:none}.quick-start a{font-size:.82rem;line-height:1.17;padding:.38rem .45rem}.top{padding:.4rem 0}.start-panel{margin-top:2px}}
+.daily-challenge{margin:10px 0 0;padding:.8rem 1rem;border:1px solid #ddbc72;border-radius:14px;background:#fff4d4}.daily-challenge h2{font-size:.92rem;letter-spacing:.025em;margin:0;color:#604500}.daily-challenge p{margin:.3rem 0 .45rem;font-weight:700}.challenge-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:32rem}.challenge-options button{min-height:44px;border:1px solid #977023;border-radius:8px;background:#fff;color:#322b17;font-weight:750;cursor:pointer;line-height:1.15}.challenge-options button[aria-pressed=true]{background:#173e34;color:#fff}.challenge-options button:focus-visible{outline:3px solid #865100;outline-offset:2px}#challenge-result{font-size:.88rem;margin:.45rem 0 0}#challenge-result:empty{margin:0}
 </style></head>
 <body>
 <a class="skip" href="#library">Skip to practice library</a>
 <header class="top"><a class="brand" href="./"><img src="revise-logo.svg" alt="" width="24" height="24">Revise Zambia</a>
-<nav aria-label="Site"><a href="#library">Practice</a><a href="maths.html">Maths pathway</a><a href="#updates">Updates</a></nav>
+<nav aria-label="Site"><a href="#library">Practice</a><a href="retake.html">Retakes</a><a href="#exam-news">ECZ news</a></nav>
 <button type="button" class="btn outline install-button" id="install-app" aria-controls="install-help" aria-expanded="false">Install app</button></header>
 <main>
-<section class="hero">
-<div><span class="label">Revision for Zambian learners</span><h1>Find practice for your level.</h1><p>Worksheets, activities and exam practice. No student account needed.</p><div class="hero-actions"><a class="btn gold" href="#choose-level">Choose your level</a><a class="btn gold" href="retake.html">Retaking an exam?</a><a class="hero-link" href="grade-6-mock.html">Try the Grade 6 mock <span aria-hidden="true">↗</span></a></div><ul id="install-help" class="install-help" hidden><li><strong>Android:</strong> In Chrome, open the ⋮ menu and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li><li><strong>iPhone/iPad:</strong> Open this site in Safari. Tap <strong>Share → Add to Home Screen</strong> and, if shown, turn on <strong>Open as Web App</strong>.</li><li><strong>Computer:</strong> In Chrome or Edge, use the install icon in the address bar or look under the browser’s app menu.</li></ul></div>
-<svg class="illustration" viewBox="0 0 310 245" aria-hidden="true"><defs><pattern id="d" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#729d83"/></pattern></defs><circle cx="164" cy="121" r="112" fill="#295648"/><path fill="url(#d)" d="M196 12h114v228H196z"/><rect x="61" y="42" width="137" height="169" rx="17" fill="#9ec6a9" transform="rotate(-13 130 125)"/><rect x="110" y="37" width="137" height="182" rx="16" fill="#fff4cc" transform="rotate(9 180 128)"/><path d="m143 84 61 10m-66 11 60 10m-65 12 41 7" stroke="#74917a" stroke-width="7" stroke-linecap="round"/><circle cx="218" cy="176" r="35" fill="#fbd36f"/><path d="m203 176 10 10 20-23" fill="none" stroke="#173e34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<section class="level-picker start-panel" id="choose-level" aria-labelledby="choose-title">
+<h1 id="choose-title">Choose your level</h1>
+<div class="level-grid"><a href="#library" data-pick="Grade 1">Grade 1</a><a href="#library" data-pick="Grade 2">Grade 2</a><a href="#library" data-pick="Grade 3">Grade 3</a><a href="#library" data-pick="Grade 4">Grade 4</a><a href="#library" data-pick="Grade 5">Grade 5</a><a href="#library" data-pick="Grade 6">Grade 6</a><a href="#library" data-pick="Form 1">Form 1</a><a href="#library" data-pick="Grade 12">Grade 12</a></div>
+<ul id="install-help" class="install-help" hidden><li><strong>Android:</strong> In Chrome, open the ⋮ menu and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li><li><strong>iPhone/iPad:</strong> Open this site in Safari. Tap <strong>Share → Add to Home Screen</strong> and, if shown, turn on <strong>Open as Web App</strong>.</li><li><strong>Computer:</strong> In Chrome or Edge, use the install icon in the address bar or look under the browser’s app menu.</li></ul>
 </section>
-<section class="level-picker" id="choose-level" aria-labelledby="choose-title"><h2 id="choose-title">Start with your grade or form</h2><div class="level-grid"><a href="#library" data-pick="Grade 1">Grade 1</a><a href="#library" data-pick="Grade 2">Grade 2</a><a href="#library" data-pick="Grade 3">Grade 3</a><a href="#library" data-pick="Grade 4">Grade 4</a><a href="#library" data-pick="Grade 5">Grade 5</a><a href="#library" data-pick="Grade 6">Grade 6</a><a href="#library" data-pick="Form 1">Form 1</a><a href="#library" data-pick="Grade 12">Grade 12</a></div></section>
+<section class="daily-challenge" id="daily-challenge" aria-labelledby="challenge-title" hidden>
+<h2 id="challenge-title">Daily Maths Challenge</h2>
+<p id="challenge-question"></p>
+<div class="challenge-options" role="group" aria-labelledby="challenge-question"></div>
+<p id="challenge-result" role="status" aria-live="polite"></p>
+</section>
+<nav class="quick-start" aria-label="Quick practice">
+<a href="grade-6-mock.html">Grade 6 mock <span aria-hidden="true">›</span></a>
+<a href="paper-builder.html">Build a paper <span aria-hidden="true">›</span></a>
+<a href="maths.html">Maths pathway <span aria-hidden="true">›</span></a>
+</nav>
 <section id="library" class="sec" aria-labelledby="library-title">
-<h2 id="library-title">Practice library</h2><p class="sub">Browse original practice by level, topic or subject. Grade 12 resources are kept under their original grade labels.</p>
+<h2 id="library-title">Practice library</h2><p class="sub">Search by topic, level or subject.</p>
 <div class="filters"><label for="level">Grade or form<select id="level"><option value="">All levels</option><optgroup label="Grades (includes older secondary grades)"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></optgroup><optgroup label="Secondary forms (2023 curriculum)"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option><option>Form 5</option><option>Form 6</option></optgroup></select></label><label for="q">Find a topic<input id="q" placeholder="Try algebra or energy" type="search" autocomplete="off"></label><label for="subject">Subject<select id="subject"><option value="">All subjects</option><option>Mathematics</option><option>English</option><option>Science</option></select></label></div>
 <div class="results"><p id="count" class="count" role="status">11 resources</p><button type="button" class="reset" id="reset-filters" hidden>Clear filters</button></div>
 <div id="resources" class="grid">
@@ -50,13 +63,13 @@
 </section>
 <section class="study-tools sec" aria-labelledby="tools-title"><h2 id="tools-title">Study tools</h2><div class="study-links"><a href="paper-builder.html"><strong>Build a paper</strong><span>Choose topics for Form 1 Maths.</span></a><a href="tutor.html"><strong>Study tutor</strong><span>Open the tutor preview.</span></a></div></section>
 <section id="updates" class="sec" aria-labelledby="updates-title">
-<h2 id="updates-title">Education updates</h2><p class="sub">Short summaries of Ministry of Education notices. <a href="#exam-news">Looking for ECZ exam news?</a></p>
+<h2 id="updates-title">Education updates</h2><p class="sub">From Zambia’s Ministry of Education.</p>
 <div class="grid">
 <article class="card"><span class="tag">11 November 2026 · Curriculum</span><h3>A-level education announced</h3><p>The Ministry announced A-level education under the 2023 curriculum. Its notice lists Grade 12 graduates from 2024, 2025 and 2026 among those eligible for the first intake.</p><a class="btn outline" href="https://www.edu.gov.zm/?p=10772">Read the A-level notice</a></article>
 <article class="card"><span class="tag">Curriculum guide</span><h3>Why grades and forms both appear</h3><p>Zambia is introducing the 2023 curriculum in phases. It uses forms at secondary level, so we keep the grade or form printed on each resource.</p><a class="btn outline" href="https://www.edu.gov.zm/?p=6801">Read the rollout notice</a></article>
 </div><p><a href="https://www.edu.gov.zm/">More Ministry of Education news</a></p>
 </section>
-<section class="sec" id="exam-news" aria-labelledby="exam-news-title"><h2 id="exam-news-title">Exam news from ECZ</h2><p class="sub">Official links from the Examinations Council of Zambia. Check the year and exam level in the original notice.</p><div class="grid"><article class="card" id="ecz-registration"><span class="tag">ECZ · Registration</span><h3>2027 exam registration</h3><p>Candidate registration guidelines for Primary School Leaving, School Certificate and GCE.</p><a class="btn outline" href="https://www.exams-council.org.zm/wp-content/uploads/2026/11/2027-GUIDELINES-AND-REGULATIONS-ON-CANDIDATE-REGISTRATION.pdf#page=10">Open ECZ registration guidelines</a></article>
+<section class="sec" id="exam-news" aria-labelledby="exam-news-title"><h2 id="exam-news-title">Exam news from ECZ</h2><p class="sub">Registration, timetables and notices from ECZ.</p><div class="grid"><article class="card" id="ecz-registration"><span class="tag">ECZ · Registration</span><h3>2027 exam registration</h3><p>Candidate registration guidelines for Primary School Leaving, School Certificate and GCE.</p><a class="btn outline" href="https://www.exams-council.org.zm/wp-content/uploads/2026/11/2027-GUIDELINES-AND-REGULATIONS-ON-CANDIDATE-REGISTRATION.pdf#page=10">Open ECZ registration guidelines</a></article>
 <article class="card" id="ecz-guide"><span class="tag">ECZ · Primary school</span><h3>Grade 6 assessment guide</h3><p>Find the exam format and sample questions for the new curriculum.</p><a class="btn outline" href="https://www.exams-council.org.zm/wp-content/uploads/2026/11/EPSC-Assessment-Schemes.pdf#page=41">Open the ECZ assessment scheme</a></article>
 <article class="card" id="ecz-notices"><span class="tag">ECZ · Announcements</span><h3>Exam notices and results announcements</h3><p>Check official notices for results announcements, timetable changes and candidate guidance.</p><a class="btn outline" href="https://www.exams-council.org.zm/press-release/">Open ECZ press releases</a></article></div><p><a href="https://www.exams-council.org.zm/guidlines/">More ECZ guidelines and circulars</a> · <a href="https://www.exams-council.org.zm/category/ecznews/">ECZ news archive</a></p></section>
 <section class="sources" id="official"><p class="eyebrow">Official source</p><h2>Examinations Council of Zambia</h2><p>For official specimen papers, use ECZ’s Guidelines &amp; Circulars page. Past exam papers are not re-hosted here.</p><a class="btn outline" href="https://www.exams-council.org.zm/guidlines/" rel="noreferrer">Open ECZ resources</a><a class="btn outline" href="https://www.edu.gov.zm/?page_id=8082">Browse Ministry syllabi</a></section>
@@ -106,6 +119,33 @@ filter();
    finally{button.disabled=false;}
  });
  sync();
+})();
+</script>
+<script>
+(() => {
+ const deck=[
+ ['Three notebooks cost K8 each. What is the total?', ['K18','K24','K28'],1,'3 × K8 = K24.'],
+ ['What is half of 18?', ['9','8','10'],0,'18 ÷ 2 = 9.'],
+ ['Find 25% of K80.', ['K40','K25','K20'],2,'25% is one quarter. K80 ÷ 4 = K20.'],
+ ['Five bags hold 6 oranges each. How many oranges?', ['35','30','11'],1,'5 × 6 = 30.'],
+ ['Which is the same as one half?', ['2/3','1/4','2/4'],2,'Divide the top and bottom of 2/4 by 2 to get 1/2.'],
+ ['A minibus leaves at 08:20. The trip takes 45 minutes. When does it arrive?', ['09:05','08:55','09:15'],0,'40 minutes takes you to 09:00. Add 5 more minutes.'],
+ ['If x + 7 = 19, what is x?', ['26','12','13'],1,'Subtract 7 from both sides: x = 12.']
+ ];
+ const day=Math.floor((Date.now()+7200000)/86400000);
+ const [question,options,correct,reason]=deck[((day%deck.length)+deck.length)%deck.length];
+ const box=document.getElementById('daily-challenge');
+ box.querySelector('#challenge-question').textContent=question;
+ const group=box.querySelector('.challenge-options'),out=box.querySelector('#challenge-result');
+ options.forEach((label,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{
+   group.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
+   out.textContent=(i===correct?'Correct! ':'Not quite. ')+reason;
+  });
+  group.append(b);
+ });
+ box.hidden=false;
 })();
 </script>
 <script src="/study-chat.js" defer></script></body>
