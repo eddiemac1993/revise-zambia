@@ -19,20 +19,23 @@ button:disabled{opacity:.62;cursor:default}
 #answer{white-space:pre-wrap;margin:0}
 #status{margin:.75rem 0;color:#4d645b}
 aside{margin-top:1rem;background:#e6f2e9;padding:.8rem;border-radius:10px}
+.badge{display:inline-flex;background:#fbd36f;color:#233125;border-radius:999px;padding:.25rem .7rem;font-size:.86rem;font-weight:800}.intro{background:#173e34;color:white;border-radius:18px;padding:clamp(1rem,4vw,1.8rem);margin:.5rem 0}.intro p{max-width:55ch;margin:.5rem 0 0}.intro h1{font-size:clamp(1.8rem,6vw,2.75rem)}.muted{color:#49665a}.examples{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 .75rem}.examples button{background:#e6f2e9;color:#173e34;margin:0;border:1px solid #a9c4b4;text-align:left}.example{margin-top:1rem}.example h2,.panel h2{margin:0 0 .45rem;line-height:1.2}.example details{padding:.5rem .75rem}.example summary{display:list-item;line-height:1.5}.status-box{border-left:4px solid #d7a433;padding:.5rem .7rem;background:#fff8e6;border-radius:0 8px 8px 0;margin:.75rem 0}.hint{font-size:.9rem}.sheet aside{margin:0 0 .8rem}.locked{font-size:.92rem;margin:.6rem 0 0}.panel h2{font-size:1.22rem}@media(max-width:480px){.examples button,#ask{width:100%}}
 </style>
 <body class="sheet"><main>
 <a class="home" href="./#library"><img src="revise-logo.svg" alt="">Back to the library</a>
-<section class="panel" aria-labelledby="title"><h1 id="title">Ask the study tutor</h1>
-<p>Get a hint or a step-by-step explanation for a school question. AI can make mistakes, so check important answers with your teacher or textbook.</p>
+<header class="intro"><span class="badge">Private preview</span><h1>Ask the study tutor</h1><p>Stuck on a school question? Get a hint, a step-by-step explanation, and a quick way to check your work.</p></header>
+<section class="panel" aria-labelledby="question-title"><h2 id="question-title">Ask a school question</h2><p class="muted">AI can make mistakes. Check important answers with your teacher or textbook.</p>
 <aside id="privacy">Use only the school question. Don’t include your name, school, phone number, address, or any other private details. When AI answers are enabled, the question is sent to OpenAI.</aside>
-<p id="status" role="status">Checking tutor availability…</p>
+<p id="status" role="status" class="status-box">Checking tutor availability…</p>
 <form id="tutor-form" hidden>
+<div class="examples" aria-label="Sample questions"><button type="button" data-example="How do I find 15% of K240?">Maths: percentages</button><button type="button" data-example="What is the difference between mass and weight?">Science: mass and weight</button><button type="button" data-example="How do I find the main idea in a paragraph?">English: main ideas</button></div>
 <label for="question">Your study question</label><textarea id="question" placeholder="Example: How do I find 15% of K240?" maxlength="600" required aria-describedby="privacy" autocomplete="off"></textarea>
 <button type="submit" id="ask">Explain the steps</button>
 </form>
 <noscript><p>The tutor needs JavaScript. The practice library is available without it.</p></noscript>
 </section>
 <section class="panel" id="reply" hidden aria-labelledby="answer-title"><h2 id="answer-title" tabindex="-1">Tutor’s explanation</h2><p id="answer"></p></section>
+<section class="panel example" aria-labelledby="example-title"><h2 id="example-title">Try a worked example</h2><p class="muted">A sample explanation, not a live AI answer.</p><details><summary>How do I find 15% of K240?</summary><ol><li>Write 15% as 15 ÷ 100 = 0.15.</li><li>Multiply K240 × 0.15 = K36.</li><li>Check: 10% is K24 and 5% is K12. Together that makes K36.</li></ol></details></section>
 </main><script>
 const form=document.querySelector('#tutor-form'), statusBox=document.querySelector('#status');
 const button=document.querySelector('#ask'), question=document.querySelector('#question');
@@ -41,6 +44,7 @@ const off='AI answers aren’t switched on for this preview yet. You can still u
 fetch('./api/tutor',{cache:'no-store'}).then(r=>r.json()).then(({enabled})=>{
  form.hidden=!enabled; statusBox.textContent=enabled?'Ask one school question at a time.':off;
 }).catch(()=>{statusBox.textContent=off;});
+document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{question.value=b.dataset.example;question.focus();}));
 form.addEventListener('submit',async e=>{
  e.preventDefault();const text=question.value.trim();
  if(!text||button.disabled)return;

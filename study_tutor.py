@@ -87,7 +87,7 @@ def handle(environ, start):
             return respond(start, '422 Unprocessable Entity',
                 error="Try a school question. If you feel unsafe or need help, talk to a trusted adult.")
         result = call_openai('responses', key, {'model':model,'store':False,
-            'max_output_tokens':500,'instructions':INSTRUCTIONS,'input':question})
+            'max_output_tokens':700,'reasoning':{'effort':'minimal'},'instructions':INSTRUCTIONS,'input':question})
         parts = [part['text'] for item in result['output'] if item.get('type') == 'message'
             for part in item.get('content', []) if part.get('type') == 'output_text']
         answer = '\n\n'.join(parts).strip()
