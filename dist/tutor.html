@@ -20,11 +20,31 @@ button:disabled{opacity:.62;cursor:default}
 #status{margin:.75rem 0;color:#4d645b}
 aside{margin-top:1rem;background:#e6f2e9;padding:.8rem;border-radius:10px}
 .badge{display:inline-flex;background:#fbd36f;color:#233125;border-radius:999px;padding:.25rem .7rem;font-size:.86rem;font-weight:800}.intro{background:#173e34;color:white;border-radius:18px;padding:clamp(1rem,4vw,1.8rem);margin:.5rem 0}.intro p{max-width:55ch;margin:.5rem 0 0}.intro h1{font-size:clamp(1.8rem,6vw,2.75rem)}.muted{color:#49665a}.examples{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 .75rem}.examples button{background:#e6f2e9;color:#173e34;margin:0;border:1px solid #a9c4b4;text-align:left}.example{margin-top:1rem}.example h2,.panel h2{margin:0 0 .45rem;line-height:1.2}.example details{padding:.5rem .75rem}.example summary{display:list-item;line-height:1.5}.status-box{border-left:4px solid #d7a433;padding:.5rem .7rem;background:#fff8e6;border-radius:0 8px 8px 0;margin:.75rem 0}.hint{font-size:.9rem}.sheet aside{margin:0 0 .8rem}.locked{font-size:.92rem;margin:.6rem 0 0}.panel h2{font-size:1.22rem}@media(max-width:480px){.examples button,#ask{width:100%}}
+/* Tutor layout: calm reading area, with the example beside it on wide screens. */
+body.tutor{background:#f4f8f3}
+body.tutor main{width:min(1050px,calc(100% - 32px));max-width:none}
+.tutor .home{font-weight:700;text-decoration:none}
+.tutor .intro{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#173e34,#27624c);padding:clamp(1.2rem,5vw,3rem);margin:.3rem 0 1.05rem}
+.tutor .intro::after{content:"?";position:absolute;right:5%;bottom:-24%;z-index:-1;color:#ffffff12;font:800 clamp(9rem,27vw,18rem)/1 system-ui;pointer-events:none}
+.tutor .intro h1{margin:.45rem 0 .5rem}
+.tutor .intro p{max-width:48ch;color:#e1f2e8}
+.step-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}
+.step-grid>*{min-width:0}
+.tutor .panel{margin:0;padding:clamp(1rem,3vw,1.6rem);box-shadow:0 6px 20px #2243340d}
+.tutor #reply{margin-top:1rem;border-left:4px solid #3d825b}
+.tutor .example{background:#fcfffb}
+.tutor .example li{padding:0;margin:.4rem 0;border:0;background:transparent}
+.tutor .example summary{padding:.45rem 0}
+.tutor .eyebrow{display:block;margin:0 0 .4rem;color:#49665a;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.tutor .status-box{margin:.7rem 0 1rem}
+.tutor .examples button{display:inline-flex;align-items:center;min-height:44px}
+.tutor textarea:focus-visible,.tutor button:focus-visible,.tutor summary:focus-visible{outline:3px solid #9b5700;outline-offset:3px}
+@media(max-width:680px){.step-grid{grid-template-columns:minmax(0,1fr);gap:.8rem}.tutor .intro::after{right:-2%}.tutor #ask{width:100%}}
 </style>
-<body class="sheet"><main>
+<body class="sheet tutor"><main>
 <a class="home" href="./#library"><img src="revise-logo.svg" alt="">Back to the library</a>
 <header class="intro"><span class="badge">Private preview</span><h1>Ask the study tutor</h1><p>Stuck on a school question? Get a hint, a step-by-step explanation, and a quick way to check your work.</p></header>
-<section class="panel" aria-labelledby="question-title"><h2 id="question-title">Ask a school question</h2><p class="muted">AI can make mistakes. Check important answers with your teacher or textbook.</p>
+<div class="step-grid"><div class="tutor-work"><section class="panel" aria-labelledby="question-title"><span class="eyebrow">1 · Ask</span><h2 id="question-title">Ask a school question</h2><p class="muted">AI can make mistakes. Check important answers with your teacher or textbook.</p>
 <aside id="privacy">Use only the school question. Don’t include your name, school, phone number, address, or any other private details. When AI answers are enabled, the question is sent to OpenAI.</aside>
 <p id="status" role="status" class="status-box">Checking tutor availability…</p>
 <form id="tutor-form" hidden>
@@ -34,9 +54,9 @@ aside{margin-top:1rem;background:#e6f2e9;padding:.8rem;border-radius:10px}
 </form>
 <noscript><p>The tutor needs JavaScript. The practice library is available without it.</p></noscript>
 </section>
-<section class="panel" id="reply" hidden aria-labelledby="answer-title"><h2 id="answer-title" tabindex="-1">Tutor’s explanation</h2><p id="answer"></p></section>
-<section class="panel example" aria-labelledby="example-title"><h2 id="example-title">Try a worked example</h2><p class="muted">A sample explanation, not a live AI answer.</p><details><summary>How do I find 15% of K240?</summary><ol><li>Write 15% as 15 ÷ 100 = 0.15.</li><li>Multiply K240 × 0.15 = K36.</li><li>Check: 10% is K24 and 5% is K12. Together that makes K36.</li></ol></details></section>
-</main><script>
+<section class="panel" id="reply" hidden aria-labelledby="answer-title"><span class="eyebrow">2 · Review</span><h2 id="answer-title" tabindex="-1">Tutor’s explanation</h2><p id="answer"></p></section>
+</div><section class="panel example" aria-labelledby="example-title"><span class="eyebrow">Before you ask</span><h2 id="example-title">Try a worked example</h2><p class="muted">A sample explanation, not a live AI answer.</p><details><summary>How do I find 15% of K240?</summary><ol><li>Write 15% as 15 ÷ 100 = 0.15.</li><li>Multiply K240 × 0.15 = K36.</li><li>Check: 10% is K24 and 5% is K12. Together that makes K36.</li></ol></details></section>
+</div></main><script>
 const form=document.querySelector('#tutor-form'), statusBox=document.querySelector('#status');
 const button=document.querySelector('#ask'), question=document.querySelector('#question');
 const answer=document.querySelector('#answer'), reply=document.querySelector('#reply');
