@@ -8,19 +8,19 @@
 <link rel="icon" type="image/svg+xml" href="revise-logo.svg">
 <style>
 :root{--ink:#182c27;--pine:#173e34;--mint:#e6f2e9;--gold:#fbd36f;--line:#dce5de;--muted:#4d645b;--paper:#f7f9f6}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}a{color:#205b49;text-underline-offset:.25em}button,input,select{font:inherit}header,main,footer{width:min(1120px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:19px 0}.brand{display:inline-flex;align-items:center;gap:.65rem;padding:.52rem .85rem;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:1.05rem;font-weight:750;color:var(--ink);text-decoration:none}.brand img{width:24px;height:24px;flex:none}.top nav a{padding:.45rem 0;font-size:.94rem}.hero{border-radius:28px;background:var(--pine);color:#fff;padding:clamp(24px,5vw,68px);display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:24px;overflow:hidden}.label,.tag{font-size:.875rem;font-weight:750}.label{color:#c3e5ce;text-transform:uppercase;letter-spacing:.09em}.hero h1{font-size:clamp(2.1rem,6.4vw,4.6rem);line-height:1.04;margin:.24em 0 .3em;letter-spacing:-.05em}.hero p{max-width:33rem;color:#d7e9dc;margin:0 0 1.25em}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:.55rem .9rem;background:var(--pine);color:white;border-radius:9px;text-decoration:none;font-weight:700;border:1px solid transparent}.gold{background:var(--gold);color:#233125}.outline{background:white;color:var(--pine);border-color:#a8c2b4}.illustration{width:100%;max-width:330px;justify-self:center}.sec{padding:38px 0 8px}.sec h2,.sources h2{margin:0;font-size:clamp(1.55rem,4vw,2.15rem);letter-spacing:-.035em}.sub{margin:.3rem 0 1.25rem;color:var(--muted)}.filters{display:grid;grid-template-columns:2fr 1fr;gap:12px}.filters label{font-weight:700}.filters input,.filters select{display:block;width:100%;margin-top:.35rem;min-height:46px;padding:.65rem .7rem;color:var(--ink);background:white;border:1px solid #aebfb6;border-radius:9px}.count{margin:1rem 0 .65rem;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.card,.sources{border:1px solid var(--line);border-radius:15px;background:white;padding:21px}.card{display:flex;flex-direction:column;align-items:flex-start}.tag{padding:.23rem .52rem;border-radius:7px;background:var(--mint);color:#295742}.card h3{line-height:1.2;margin:.85rem 0 .45rem}.card p{color:var(--muted);margin:0 0 1rem}.card a{margin-top:auto}.sources{margin:30px 0}.sources p{max-width:68ch}.sources .eyebrow{color:#49665a;font-weight:750;font-size:.875rem;letter-spacing:.07em;text-transform:uppercase;margin:0}.sources h2{margin:.15rem 0}.sources a{margin:.25rem .55rem .25rem 0}footer{padding:0 0 30px;color:var(--muted);font-size:.93rem}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bf7900;outline-offset:3px}[hidden]{display:none!important}@media(max-width:650px){.hero{grid-template-columns:1fr}.illustration{display:none}.filters{grid-template-columns:1fr}.top{gap:.5em}.brand{font-size:1rem}}
-</style>
+</style><link rel="stylesheet" href="responsive.css">
 </head>
 <body>
 <header class="top"><a class="brand" href="./"><img src="revise-logo.svg" alt="" width="24" height="24">Revise Zambia</a><nav><a href="#official">Official sources</a></nav></header>
 <main>
 <section class="hero">
-<div><span class="label">Grade 12 starter library</span><h1>Find what to<br>revise next.</h1><p>Open a practice sheet or find an official exam resource. No student account needed.</p><a class="btn gold" href="#library">Browse the library</a></div>
+<div><span class="label">Grade 12 starter library</span><h1>Find what to revise next.</h1><p>Open a practice sheet or find an official exam resource. No student account needed.</p><a class="btn gold" href="#library">Browse the library</a></div>
 <svg class="illustration" viewBox="0 0 310 245" aria-hidden="true"><defs><pattern id="d" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#729d83"/></pattern></defs><circle cx="164" cy="121" r="112" fill="#295648"/><path fill="url(#d)" d="M196 12h114v228H196z"/><rect x="61" y="42" width="137" height="169" rx="17" fill="#9ec6a9" transform="rotate(-13 130 125)"/><rect x="110" y="37" width="137" height="182" rx="16" fill="#fff4cc" transform="rotate(9 180 128)"/><path d="m143 84 61 10m-66 11 60 10m-65 12 41 7" stroke="#74917a" stroke-width="7" stroke-linecap="round"/><circle cx="218" cy="176" r="35" fill="#fbd36f"/><path d="m203 176 10 10 20-23" fill="none" stroke="#173e34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </section>
 <section id="library" class="sec" aria-labelledby="library-title">
 <h2 id="library-title">Practice library</h2><p class="sub">Original revision sheets. These are not official ECZ exam papers.</p>
 <div class="filters"><label for="q">Find a topic<input id="q" placeholder="Try algebra or energy" type="search" autocomplete="off"></label><label for="subject">Subject<select id="subject"><option value="">All subjects</option><option>Mathematics</option><option>English</option><option>Science</option></select></label></div>
-<p id="count" class="count" aria-live="polite">3 resources</p>
+<div class="results"><p id="count" class="count" role="status">3 resources</p><button type="button" class="reset" id="reset-filters" hidden>Clear filters</button></div>
 <div id="resources" class="grid">
 <article class="card" data-subject="Mathematics"><span class="tag">Grade 12 · Mathematics</span><h3>Algebra and percentages</h3><p>Equations, factorisation and a price-change problem.</p><a class="btn outline" href="math.html">Open Mathematics sheet</a></article>
 <article class="card" data-subject="English"><span class="tag">Grade 12 · English</span><h3>Reading and summary</h3><p>Find evidence, make an inference and write a concise summary.</p><a class="btn outline" href="english.html">Open English sheet</a></article>
@@ -34,18 +34,22 @@
 const q=document.querySelector('#q'), subject=document.querySelector('#subject');
 const rows=[...document.querySelectorAll('#resources article')];
 function filter(){
- const term=q.value.trim().toLowerCase();
+ const term=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
  let n=0;
  for(const row of rows){
-  const show=(!subject.value||row.dataset.subject===subject.value)&&row.textContent.toLowerCase().includes(term);
+  const show=(!subject.value||row.dataset.subject===subject.value)&&term.every(word=>row.textContent.toLowerCase().includes(word));
   row.hidden=!show;
   if(show)n++;
  }
  document.querySelector('#count').textContent=n+' '+(n===1?'resource':'resources');
  document.querySelector('#empty').hidden=n!==0;
+ reset.hidden=!q.value&&!subject.value;
 }
+const reset=document.querySelector('#reset-filters');
+reset.addEventListener('click',()=>{q.value='';subject.value='';filter();q.focus();});
 q.addEventListener('input',filter);
 subject.addEventListener('change',filter);
+filter();
 </script>
 </body>
 </html>
