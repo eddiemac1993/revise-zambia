@@ -28,7 +28,7 @@
   + 'header{display:flex;gap:.75rem;align-items:center;justify-content:space-between;background:#173e34;color:white;padding:12px 14px}header strong{display:block}header small{display:block;color:#d8eee1}header button{background:transparent;border:1px solid #a9cfc0;border-radius:10px;color:white;padding:0 11px}'
   + '.log{overflow:auto;overscroll-behavior:contain;min-height:0;padding:12px}.bubble{white-space:pre-line;overflow-wrap:anywhere;border:1px solid #dce9df;border-radius:13px;margin:0 22px 9px 0;padding:9px 11px;background:white}.bubble.mine{margin:0 0 9px 22px;background:#dcefe3}.bubble a{display:block;margin-top:5px;color:#14563e;font-weight:700}'
   + '.chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}.chips button{background:#edf6ee;border:1px solid #b2caba;border-radius:12px;padding:5px 9px;color:#173e34;font-size:.85rem;text-align:left}'
-  + 'form{background:white;border-top:1px solid #dce9df;padding:9px 12px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}label,form small{grid-column:1/-1}label{font-size:.85rem;font-weight:700}form small{font-size:.78rem}input{width:100%;min-width:0;height:44px;padding:7px 9px;border:1px solid #7f9e8b;border-radius:9px}form button{background:#173e34;color:white;border:0;border-radius:9px;padding:0 12px;font-weight:700}@media print{:host{display:none!important}}'
+  + 'form{background:white;border-top:1px solid #dce9df;padding:9px 12px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}label,form small{grid-column:1/-1}label{font-size:.85rem;font-weight:700}form small{font-size:.78rem}input{width:100%;min-width:0;height:44px;padding:7px 9px;border:1px solid #7f9e8b;border-radius:9px}form button{background:#173e34;color:white;border:0;border-radius:9px;padding:0 12px;font-weight:700}@media(max-width:650px){.launch{bottom:calc(68px + env(safe-area-inset-bottom,0px))}}@media print{:host{display:none!important}}'
   + '</style><button class="launch" type="button" aria-haspopup="dialog">◌&nbsp; Ai Chat</button><dialog aria-labelledby="rz-chat-title"><header><div><strong id="rz-chat-title">Ai Chat</strong><small>Built-in study help · Live AI is off</small></div><button class="close" type="button" autofocus>Close</button></header><div class="log"><div class="bubble">Hi! Ask about percentages, fractions, algebra or finding exam practice. This starter chat uses built-in explanations, not live AI.</div><div class="chips" aria-label="Try an example"></div><div role="log" aria-label="Ai Chat messages" aria-live="polite"></div></div><form autocomplete="off"><label for="rz-q">Your study question</label><input id="rz-q" required maxlength="300" placeholder="e.g. What is 15% of K240?" aria-describedby="rz-note"><button type="submit">Send</button><small id="rz-note">Questions stay in this tab. Don’t enter personal details.</small></form></dialog>';
   document.body.append(host);
   const dialog=root.querySelector('dialog'), launcher=root.querySelector('.launch'), input=root.querySelector('input');
@@ -50,4 +50,39 @@
   root.querySelector('.close').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>launcher.focus());
   root.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(t){input.value='';ask(t);}});
+})();
+/* Shared navigation on the library and practice screens. */
+(() => {
+  'use strict';
+  const routes=[
+    ['Home','/','M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z'],
+    ['Practice','/#library','M4 5h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4z M20 5h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5z'],
+    ['Retakes','/retake.html','M4 11a8 8 0 1 1 2 7 M4 4v7h7'],
+    ['ECZ news','/#exam-news','M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h4']
+  ];
+  const home=location.pathname==='/'||location.pathname==='/index.html';
+  const header=document.querySelector('nav[aria-label="Site"]');
+  if(home&&header&&!header.querySelector('a[href$="retake.html"]')){
+    const a=document.createElement('a');a.href='/retake.html';a.textContent='Retakes';header.append(a);
+  }
+  const sheet=document.createElement('style');
+  sheet.textContent='.rz-bottom,.rz-top{font:700 .88rem/1.2 system-ui;color:#173e34}.rz-top{max-width:1050px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:5px 14px;border-bottom:1px solid #d7e7db}.rz-top a,.rz-bottom a{text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px}.rz-top strong{font-size:1rem}.rz-top nav{display:flex;gap:2px;flex-wrap:wrap}.rz-bottom{border-top:1px solid #d7e7db;background:#fcfffc;display:flex;justify-content:center;gap:14px;padding:5px 8px}.rz-bottom a{gap:6px}.rz-bottom svg{width:20px;height:20px}.rz-bottom a[aria-current]{background:#dff1e4;border-radius:12px}.rz-top a:focus-visible,.rz-bottom a:focus-visible{outline:3px solid #a05500;outline-offset:-3px}@media(max-width:650px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}.rz-bottom{position:fixed;inset:auto 0 0;z-index:75;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px 8px max(4px,env(safe-area-inset-bottom,0px));box-shadow:0 -3px 12px #122b2114}.rz-bottom a{flex-direction:column;gap:2px;min-height:48px;font-size:.74rem;padding:3px 1px;white-space:nowrap}.rz-top nav{gap:0}.rz-top a{padding-inline:6px}}@media print{.rz-top,.rz-bottom{display:none!important}body{padding-bottom:0!important}}';
+  document.head.append(sheet);
+  const makeLink=([name,url,shape],icon)=>{
+    const a=document.createElement('a');a.href=url;a.textContent=name;
+    if(icon){
+      const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');
+      Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':'true'}).forEach(([k,v])=>svg.setAttribute(k,v)); path.setAttribute('d',shape);svg.append(path);a.prepend(svg);
+    }
+    return a;
+  };
+  if(!home){
+    const top=document.createElement('div');top.className='rz-top';
+    const brand=makeLink(['Revise Zambia','/']); const nav=document.createElement('nav');nav.setAttribute('aria-label','Top navigation');
+    routes.slice(1).forEach(route=>nav.append(makeLink(route,false)));top.append(brand,nav);document.body.prepend(top);
+  }
+  const bottom=document.createElement('nav');bottom.className='rz-bottom';bottom.setAttribute('aria-label','Bottom navigation');
+  const links=routes.map(route=>makeLink(route,true));bottom.append(...links);document.body.append(bottom);
+  const sync=()=>{const current=location.pathname==='/retake.html'?2:home?(location.hash==='#exam-news'?3:location.hash==='#library'?1:0):1;links.forEach((link,i)=>{if(i===current)link.setAttribute('aria-current',home&&i!==0?'location':'page');else link.removeAttribute('aria-current');});};
+  sync();window.addEventListener('hashchange',sync);
 })();
