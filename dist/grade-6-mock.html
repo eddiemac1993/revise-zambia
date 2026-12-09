@@ -34,4 +34,4 @@ byId('mark').addEventListener('click',()=>{
 let guideBefore=false;window.addEventListener('afterprint',()=>{if(document.body.classList.contains('print-guide'))guide.open=guideBefore;document.body.classList.remove('print-guide');});
 byId('print-paper').addEventListener('click',()=>window.print());
 byId('print-guide').addEventListener('click',()=>{guideBefore=guide.open;guide.open=true;document.body.classList.add('print-guide');window.print();});
-</script></body></html>
+</script><script src="/study-chat.js" defer></script></body></html>
