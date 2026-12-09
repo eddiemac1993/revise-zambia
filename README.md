@@ -13,3 +13,7 @@ Only the owner publishes materials by updating the site source. To add a paper y
 ### Education updates and learning levels
 
 Edit the dated Ministry cards in `dist/index.html`. Write brief summaries in your own words and link directly to the official notice. Label each resource with the grade or form printed on it, using the matching `data-level`. Do not retag older papers as aligned to the 2023 curriculum without verifying the syllabus.
+
+### Study tutor (off by default)
+
+`dist/tutor.html` expects the same-origin `/api/tutor` route, served by `study_tutor.handle`. This is a private, adult-only test build until the learner privacy and safety review is complete. Do not enable it on a public site or give learners access to the adult test. No secrets belong in GitHub, chat, or browser code. For a controlled adult preview only, configure a separate project key and supported model server-side as REVISE_OPENAI_API_KEY and REVISE_OPENAI_MODEL, then set REVISE_ADULT_PRIVATE_TUTOR=1. Keep the hosting password gate on. Confirm PythonAnywhere outbound access and set a provider usage budget. Questions and draft answers are sent to OpenAI for processing and filtering. This app does not store a chat history; provider retention settings are separate. Before student use, review applicable age, consent, privacy and retention requirements and add monitoring/reporting appropriate to the audience. See https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance and https://developers.openai.com/api/docs/guides/your-data.

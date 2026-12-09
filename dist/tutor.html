@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study tutor | Revise Zambia</title>
+<link rel="icon" href="revise-logo.svg">
+<link rel="stylesheet" href="responsive.css">
+<style>
+body{margin:0;background:#f7f9f6;color:#182c27;font:1rem/1.55 system-ui,sans-serif}
+.home{display:inline-flex;align-items:center;color:#175041}
+main{width:min(720px,calc(100% - 28px));margin:1rem auto}
+.panel{border:1px solid #dce5de;background:white;border-radius:16px;padding:clamp(1rem,4vw,2rem);margin-top:.75rem}
+h1{line-height:1.1;margin:.3em 0}
+label{display:block;font-weight:700;margin:.8rem 0 .25rem}
+input,textarea,button{font:inherit}
+textarea{display:block;width:100%;min-height:110px;padding:.65rem;border:1px solid #6a8477;border-radius:8px;resize:vertical}
+button{min-height:44px;padding:.55rem .9rem;border:0;border-radius:8px;background:#173e34;color:white;margin-top:.75rem;cursor:pointer}
+button:disabled{opacity:.62;cursor:default}
+#answer{white-space:pre-wrap;margin:0}
+#status{margin:.75rem 0;color:#4d645b}
+aside{margin-top:1rem;background:#e6f2e9;padding:.8rem;border-radius:10px}
+</style>
+<body class="sheet"><main>
+<a class="home" href="./#library"><img src="revise-logo.svg" alt="">Back to the library</a>
+<section class="panel" aria-labelledby="title"><h1 id="title">Ask the study tutor</h1>
+<p>Get a hint or a step-by-step explanation for a school question. AI can make mistakes, so check important answers with your teacher or textbook.</p>
+<aside id="privacy">Use only the school question. Don’t include your name, school, phone number, address, or any other private details. When AI answers are enabled, the question is sent to OpenAI.</aside>
+<p id="status" role="status">Checking tutor availability…</p>
+<form id="tutor-form" hidden>
+<label for="question">Your study question</label><textarea id="question" placeholder="Example: How do I find 15% of K240?" maxlength="600" required aria-describedby="privacy" autocomplete="off"></textarea>
+<button type="submit" id="ask">Explain the steps</button>
+</form>
+<noscript><p>The tutor needs JavaScript. The practice library is available without it.</p></noscript>
+</section>
+<section class="panel" id="reply" hidden aria-labelledby="answer-title"><h2 id="answer-title" tabindex="-1">Tutor’s explanation</h2><p id="answer"></p></section>
+</main><script>
+const form=document.querySelector('#tutor-form'), statusBox=document.querySelector('#status');
+const button=document.querySelector('#ask'), question=document.querySelector('#question');
+const answer=document.querySelector('#answer'), reply=document.querySelector('#reply');
+const off='AI answers aren’t switched on for this preview yet. You can still use the practice sheets.';
+fetch('./api/tutor',{cache:'no-store'}).then(r=>r.json()).then(({enabled})=>{
+ form.hidden=!enabled; statusBox.textContent=enabled?'Ask one school question at a time.':off;
+}).catch(()=>{statusBox.textContent=off;});
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const text=question.value.trim();
+ if(!text||button.disabled)return;
+ button.disabled=true;reply.hidden=true;answer.textContent='';statusBox.textContent='Thinking…';
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),28000);
+ try{
+  const response=await fetch('./api/tutor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text}),signal:controller.signal});
+  const data=await response.json();
+  if(!response.ok){statusBox.textContent=data.error||'The tutor couldn’t answer right now.';return;}
+  answer.textContent=data.answer;reply.hidden=false;statusBox.textContent='Explanation ready.';
+  document.querySelector('#answer-title').focus();
+ }catch{statusBox.textContent='The tutor didn’t respond. Please try again.';}
+ finally{clearTimeout(timeout);button.disabled=false;}
+});
+</script></body></html>
