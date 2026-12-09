@@ -109,7 +109,7 @@ def response(start, status, data, content_type="text/plain; charset=utf-8", extr
     return [body] if body else []
 
 
-def wrap(app, root=ROOT):
+def wrap(app, root=ROOT, *, ready=password_record):
     def application(env, start):
         path = env.get("PATH_INFO")
         method = env.get("REQUEST_METHOD")
@@ -120,7 +120,7 @@ def wrap(app, root=ROOT):
                 return response(start, "405 Method Not Allowed", "", extra=(("Allow", "POST"),))
             if env.get("HTTP_ORIGIN") != ORIGIN:
                 return response(start, "403 Forbidden", "")
-            if not password_record(root):
+            if not ready(root):
                 return response(start, "503 Service Unavailable", "")
             if env.get("CONTENT_TYPE", "").split(";")[0].strip() != "text/plain":
                 return response(start, "415 Unsupported Media Type", "")
