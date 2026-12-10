@@ -10,7 +10,9 @@ from pathlib import Path
 
 BASE = "/api/grade-6-mock/"
 KEY = "BDCACBAD CABDABDCBCDADBACD".replace(" ", "")
-LABELS = ("helpful", "instructions", "questions", "timer", "phone")
+EXAM_LABELS = ("helpful", "instructions", "questions", "timer", "phone")
+SITE_LABELS = ("site_helpful", "site_find", "site_phone", "site_content", "site_broken")
+LABELS = EXAM_LABELS + SITE_LABELS
 WEEK = 7 * 86400
 LIMIT = 2000
 TOKEN_RE = re.compile(r"[0-9a-f]{48}")
@@ -37,7 +39,7 @@ def mount(app, db_path, origin):
                     prune(db, now)
                     rows = db.execute("SELECT alias, score FROM board ORDER BY score DESC, created ASC LIMIT 10").fetchall()
                 return respond(start, "200 OK", {"entries": [{"nickname": a, "score": s} for a, s in rows]})
-            if method != "POST" or action not in ("feedback", "join", "remove"):
+            if method != "POST" or action not in ("feedback", "site-feedback", "join", "remove"):
                 return respond(start, "404 Not Found", {"error": "Not found"})
             if env.get("HTTP_ORIGIN") != origin or env.get("CONTENT_TYPE", "").split(";")[0] != "application/json":
                 return respond(start, "403 Forbidden", {"error": "Request not allowed"})
@@ -48,11 +50,11 @@ def mount(app, db_path, origin):
             if not isinstance(data, dict):
                 raise ValueError
             token = data.get("token")
-            fields = {"feedback": {"token", "category"}, "join": {"token", "answers"}, "remove": {"token"}}
+            fields = {"feedback": {"token", "category"}, "site-feedback": {"token", "category"}, "join": {"token", "answers"}, "remove": {"token"}}
             if not isinstance(token, str) or TOKEN_RE.fullmatch(token) is None or set(data) != fields[action]:
                 raise ValueError
             digest = hashlib.sha256(token.encode()).hexdigest()
-            if action == "feedback" and data["category"] not in LABELS:
+            if action in ("feedback", "site-feedback") and data["category"] not in (EXAM_LABELS if action == "feedback" else SITE_LABELS):
                 raise ValueError
             if action == "join":
                 answers = data["answers"]
@@ -68,7 +70,7 @@ def mount(app, db_path, origin):
                 if action == "remove":
                     db.execute("DELETE FROM board WHERE attempt = ?", (digest,))
                     return respond(start, "200 OK", {"ok": True})
-                if action == "feedback":
+                if action in ("feedback", "site-feedback"):
                     if db.execute("SELECT 1 FROM receipts WHERE attempt = ?", (digest,)).fetchone():
                         return respond(start, "200 OK", {"ok": True})
                     if db.execute("SELECT count(*) FROM receipts").fetchone()[0] >= LIMIT:
