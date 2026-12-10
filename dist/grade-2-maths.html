@@ -15,4 +15,5 @@ const guide=document.getElementById('guide');let before=false;
 window.addEventListener('afterprint',()=>{if(document.body.classList.contains('printing-guide'))guide.open=before;document.body.classList.remove('printing-guide');});
 document.getElementById('print-sheet').addEventListener('click',()=>window.print());
 document.getElementById('print-guide').addEventListener('click',()=>{before=guide.open;guide.open=true;document.body.classList.add('printing-guide');window.print();});
-</script></body></html>
+</script><script src="/study-chat.js" defer></script>
+</body></html>
