@@ -91,6 +91,7 @@
   const sheet=document.createElement('style');
   sheet.textContent='.rz-bottom,.rz-top{font:700 .88rem/1.2 system-ui;color:#173e34}.rz-top{max-width:1050px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:5px 14px;border-bottom:1px solid #d7e7db}.rz-top a,.rz-bottom a,.rz-bottom button{text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px}.rz-top strong{font-size:1rem}.rz-top nav{display:flex;gap:2px;flex-wrap:wrap}.rz-bottom{border-top:1px solid #d7e7db;background:#fcfffc;display:flex;justify-content:center;gap:14px;padding:5px 8px}.rz-bottom a,.rz-bottom button{gap:6px}.rz-bottom button{font:inherit;background:#e6f2e9;border:0;border-radius:12px;cursor:pointer;display:none}.rz-bottom svg{width:20px;height:20px}.rz-bottom a[aria-current]{background:#dff1e4;border-radius:12px}.rz-top a:focus-visible,.rz-bottom a:focus-visible,.rz-bottom button:focus-visible{outline:3px solid #a05500;outline-offset:-3px}@media(max-width:650px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}.rz-bottom{position:fixed;inset:auto 0 0;z-index:75;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:4px 8px max(4px,env(safe-area-inset-bottom,0px));box-shadow:0 -3px 12px #122b2114}.rz-bottom a,.rz-bottom button{flex-direction:column;gap:2px;min-height:48px;font-size:.74rem;padding:3px 1px;white-space:nowrap}.rz-bottom button{display:inline-flex}.rz-top nav{display:none}.rz-top a{padding-inline:6px}}@media print{.rz-top,.rz-bottom{display:none!important}body{padding-bottom:0!important}}';
   if(!home)sheet.textContent+='@media screen{html{scroll-padding-top:76px}.rz-top{position:sticky;top:0;z-index:60;max-width:none;padding-inline:max(14px,calc((100% - 1050px)/2));background:#fcfffc}}@media screen and (max-width:650px){html{scroll-padding-top:56px}}';
+  sheet.textContent+='.rz-feedback{width:min(92vw,28rem);max-height:85dvh;padding:1.15rem;border:1px solid #a6bfad;border-radius:16px;background:#fcfffc;color:#173e34}.rz-feedback::backdrop{background:#10271988}.rz-feedback h2{margin-top:0}.rz-feedback-choices{display:grid;gap:6px}.rz-feedback button,.rz-feedback-open{font:inherit;font-weight:700;min-height:44px;border:0;border-radius:10px;padding:.45rem .65rem;background:#e6f2e9;color:#173e34;cursor:pointer}.rz-feedback button:focus-visible,.rz-feedback-open:focus-visible{outline:3px solid #a05500}.rz-bottom .rz-feedback-open{display:inline-flex}.exam-active .rz-feedback-open{display:none!important}@media(max-width:650px){.rz-bottom{grid-template-columns:repeat(6,minmax(0,1fr))}.rz-bottom .rz-feedback-open{font-size:.67rem}.rz-bottom a,.rz-bottom button{min-width:0}}@media print{.rz-feedback,.rz-feedback-open{display:none!important}}';
   document.head.append(sheet);
   const makeLink=([name,url,shape],icon)=>{
     const a=document.createElement(url?'a':'button');if(url)a.href=url;else{a.type='button';a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('rz-open-chat',{detail:a})));}a.textContent=name;
@@ -100,13 +101,51 @@
     }
     return a;
   };
+
+  const feedbackDialog=document.createElement('dialog');
+  feedbackDialog.className='rz-feedback';
+  feedbackDialog.setAttribute('aria-labelledby','rz-feedback-heading');
+  feedbackDialog.innerHTML='<h2 id="rz-feedback-heading">Share feedback</h2><p>How was Revise Zambia? Pick one option. No name or sign-up needed.</p><div class="rz-feedback-choices"></div><p role="status"></p><form method="dialog"><button autofocus>Close</button></form>';
+  document.body.append(feedbackDialog);
+  const feedbackChoices=feedbackDialog.querySelector('.rz-feedback-choices');
+  const feedbackStatus=feedbackDialog.querySelector('[role="status"]');
+  const feedbackOptions=[['It worked well','site_helpful'],['Hard to find practice','site_find'],['Hard to use on my phone','site_phone'],['Need different practice','site_content'],['Something didn’t work','site_broken']];
+  let feedbackTrigger, feedbackToken, feedbackSending=false, feedbackSaved=false;
+  function feedbackButton(icon){
+    const button=makeLink(['Feedback',null,'M4 4h16v12H9l-5 4z M8 8h8 M8 12h5'],icon);
+    const clean=button.cloneNode(true);
+    clean.className='rz-feedback-open';
+    clean.addEventListener('click',()=>{
+      if(document.body.classList.contains('exam-active')||feedbackDialog.open)return;
+      feedbackTrigger=clean;feedbackDialog.showModal();
+    });
+    return clean;
+  }
+  feedbackDialog.addEventListener('close',()=>feedbackTrigger?.focus());
+  feedbackOptions.forEach(([label,category])=>{
+    const button=document.createElement('button');button.type='button';button.textContent=label;feedbackChoices.append(button);
+    button.addEventListener('click',async()=>{
+      if(feedbackSending||feedbackSaved)return;
+      feedbackSending=true;
+      const all=[...feedbackChoices.querySelectorAll('button')];
+      all.forEach(b=>{b.disabled=true;});feedbackStatus.textContent='Sending…';
+      try{
+        feedbackToken??=Array.from(crypto.getRandomValues(new Uint8Array(24)),n=>n.toString(16).padStart(2,'0')).join('');
+        const r=await fetch('/api/grade-6-mock/site-feedback',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:feedbackToken,category})});
+        if(!r.ok)throw new Error('Unavailable');
+        feedbackSaved=true;feedbackStatus.textContent='Thanks for helping us improve.';
+      }catch{feedbackStatus.textContent='Feedback could not be sent. Please try again.';}
+      finally{feedbackSending=false;if(!feedbackSaved)all.forEach(b=>{b.disabled=false;});}
+    });
+  });
+  if(home&&header)header.append(feedbackButton(false));
   if(!home){
     const top=document.createElement('div');top.className='rz-top';
     const brand=makeLink(['Revise Zambia','/']); const nav=document.createElement('nav');nav.setAttribute('aria-label','Top navigation');
-    routes.slice(1).forEach(route=>nav.append(makeLink(route,false)));top.append(brand,nav);document.body.prepend(top);
+    routes.slice(1).forEach(route=>nav.append(makeLink(route,false)));nav.append(feedbackButton(false));top.append(brand,nav);document.body.prepend(top);
   }
   const bottom=document.createElement('nav');bottom.className='rz-bottom';bottom.setAttribute('aria-label','Bottom navigation');
-  const links=routes.map(route=>makeLink(route,true));bottom.append(...links,makeLink(['Ai Chat',null,'M4 4h16v12H9l-5 4z M8 9h8 M8 12h5'],true));document.body.append(bottom);document.body.classList.add('rz-nav-ready');document.querySelector('#rz-study-chat')?.classList.add('rz-nav-ready');
+  const links=routes.map(route=>makeLink(route,true));bottom.append(...links,feedbackButton(true),makeLink(['Ai Chat',null,'M4 4h16v12H9l-5 4z M8 9h8 M8 12h5'],true));document.body.append(bottom);document.body.classList.add('rz-nav-ready');document.querySelector('#rz-study-chat')?.classList.add('rz-nav-ready');
   const sync=()=>{const current=location.pathname==='/retake.html'?2:home?(location.hash==='#exam-news'?3:location.hash==='#library'?1:0):1;links.forEach((link,i)=>{if(i===current)link.setAttribute('aria-current',home&&i!==0?'location':'page');else link.removeAttribute('aria-current');});};
   sync();window.addEventListener('hashchange',sync);
 })();
