@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "ECZ": {
+      "checked_at": "2026-12-11T17:23:31+00:00",
+      "items": [
+        {
+          "title": "2027 Primary School Leaving (PSL), School Certificate Ordinary Level and GCE Examinations",
+          "url": "https://www.exams-council.org.zm/wp-content/uploads/2026/11/2027-GUIDELINES-AND-REGULATIONS-ON-CANDIDATE-REGISTRATION.pdf",
+          "date": "2026-11-01",
+          "precision": "month"
+        },
+        {
+          "title": "EPSC Assessment Schemes",
+          "url": "https://www.exams-council.org.zm/wp-content/uploads/2026/11/EPSC-Assessment-Schemes.pdf",
+          "date": "2026-11-01",
+          "precision": "month"
+        },
+        {
+          "title": "ECSEOL Assessment Schemes",
+          "url": "https://www.exams-council.org.zm/wp-content/uploads/2026/11/ECSEOL-Assessment-Schemes.pdf",
+          "date": "2026-11-01",
+          "precision": "month"
+        }
+      ]
+    }
+  }
+}
