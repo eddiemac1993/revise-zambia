@@ -1,4 +1,4 @@
-"""Revise Zambia's private aggregate-only chat dashboard (WSGI adapter + owner setup)."""
+"""Learnova Zambia's private aggregate-only chat dashboard (WSGI adapter + owner setup)."""
 import base64
 import binascii
 import contextlib
@@ -91,7 +91,7 @@ def dashboard(counts):
     unanswered = counts.get("unanswered", 0)
     rows = "".join(f"<tr><th scope='row'>{label}</th><td>{counts.get(key, 0):,}</td></tr>" for key, label in LABELS.items())
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Ai Chat dashboard | Revise Zambia</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Ai Chat dashboard | Learnova Zambia</title>
 <style>body{{margin:0;background:#f2f7f3;color:#173e34;font:1rem/1.55 system-ui}}main{{width:min(620px,calc(100% - 32px));margin:2rem auto}}header{{padding:1rem 1.4rem;border-radius:18px;background:#173e34;color:white}}h1{{margin:.25rem 0}}section{{background:white;border:1px solid #ceded2;border-radius:14px;padding:1rem;margin-top:1rem}}table{{width:100%;border-collapse:collapse}}th,td{{padding:.52rem;border-bottom:1px solid #e4ece6;text-align:left}}td{{text-align:right;font-weight:750}}a{{color:#145542}}</style></head>
 <body><main><header><small>REVISE ZAMBIA · PRIVATE OWNER VIEW</small><h1>Ai Chat dashboard</h1><p>Questions counted: <strong>{questions:,}</strong> · Unanswered: <strong>{unanswered:,}</strong></p></header>
 <section><h2>Topic and feedback totals</h2><table><thead><tr><th scope='col'>Category</th><th scope='col'>Count</th></tr></thead><tbody>{rows}</tbody></table>
@@ -141,9 +141,9 @@ def wrap(app, root=ROOT):
             return response(start, "405 Method Not Allowed", "", extra=(("Allow", "GET"),))
         record = password_record(root)
         if not record:
-            return response(start, "403 Forbidden", "The private dashboard has not been activated. Set its password from the Revise Zambia hosting console.")
+            return response(start, "403 Forbidden", "The private dashboard has not been activated. Set its password from the Learnova Zambia hosting console.")
         if not authorized(env.get("HTTP_AUTHORIZATION", ""), record):
-            return response(start, "401 Unauthorized", "Owner sign-in required.", extra=(("WWW-Authenticate", 'Basic realm="Revise Zambia Owner", charset="UTF-8"'),))
+            return response(start, "401 Unauthorized", "Owner sign-in required.", extra=(("WWW-Authenticate", 'Basic realm="Learnova Zambia Owner", charset="UTF-8"'),))
         try:
             with database(root) as db:
                 counts = dict(db.execute("SELECT code,n FROM totals"))

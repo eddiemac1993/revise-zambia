@@ -98,7 +98,7 @@
   };
   if(!home){
     const top=document.createElement('div');top.className='rz-top';
-    const brand=makeLink(['Revise Zambia','/']); const nav=document.createElement('nav');nav.setAttribute('aria-label','Top navigation');
+    const brand=makeLink(['Learnova Zambia','/']); const nav=document.createElement('nav');nav.setAttribute('aria-label','Top navigation');
     routes.slice(1).forEach(route=>nav.append(makeLink(route,false)));top.append(brand,nav);document.body.prepend(top);
   }
   const bottom=document.createElement('nav');bottom.className='rz-bottom';bottom.setAttribute('aria-label','Bottom navigation');

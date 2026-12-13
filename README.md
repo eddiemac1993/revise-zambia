@@ -1,4 +1,4 @@
-# Revise Zambia
+# Learnova Zambia
 This first version is a static student library. Open dist/index.html in a browser to preview it locally. It has no student accounts, forms, uploads, analytics scripts, or application database. Topic searches and subject filtering happen in the page.
 
 Only the owner publishes materials by updating the site source. To add a paper you have permission to share, put its PDF in dist/papers/ and add an article in the resources section of dist/index.html. Include grade, subject, title, year (for an actual past paper), source, and the PDF link. Keep specimen links and original practice clearly labelled. Update the subject options and initial resource count when necessary. Confirm publication rights before adding third-party copies. The hosting provider's technical logs are a separate consideration before a public launch.

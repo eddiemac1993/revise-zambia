@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Revise Zambia",
-  "short_name": "Revise Zambia",
-  "description": "Practice, revision and education updates for Zambian learners.",
+  "name": "Learnova Zambia",
+  "short_name": "Learnova Zambia",
+  "description": "Learn smarter. Practice better. Achieve more.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
