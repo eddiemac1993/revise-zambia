@@ -1,0 +1,80 @@
+<main id="intelligent-practice" class="ln-shell">
+  <a class="ln-back" href="form-1-maths-practice.html">← Form 1 Maths</a>
+  <section class="ln-hero">
+    <span class="ln-kicker">FORM 1 · MATHEMATICS I</span>
+    <h1>Intelligent Practice</h1>
+    <p>Pick a topic, try a fresh set and see how to work out each answer.</p>
+  </section>
+  <noscript><p class="ln-card">Turn on JavaScript to generate and mark questions on this device.</p></noscript>
+  <p id="ln-error" class="ln-card" role="alert" hidden></p>
+  <form class="ln-card" id="ln-setup">
+    <h2>Set up your practice</h2>
+    <div class="ln-fields">
+      <label>Topic<select id="ln-topic"><option value="mixed">Mixed topics</option></select></label>
+      <label>Difficulty<select id="ln-mode"><option value="adaptive">Adaptive</option><option value="0">Easy</option><option value="1">Medium</option><option value="2">Hard</option></select></label>
+      <label>Questions<select id="ln-size"><option value="5">5 questions</option><option value="10">10 questions</option><option value="20">20 questions</option><option value="50">50 questions</option></select></label>
+      <label>Timer<select id="ln-timed"><option value="no">Untimed</option><option value="yes">Timed · 90 seconds per question</option></select></label>
+    </div>
+    <p class="ln-note">Adaptive adjusts after 3 correct or 2 incorrect answers in a row. Scores stay on this device. No sign-up.</p>
+    <button type="submit" class="ln-primary">Start practice</button>
+    <p class="ln-note" id="ln-saved" hidden></p>
+  </form>
+  <section class="ln-card" id="ln-session" aria-labelledby="ln-question" hidden>
+    <div class="ln-stats"><strong id="ln-counter"></strong><span id="ln-score"></span><time id="ln-clock" aria-label="Time remaining" hidden></time></div>
+    <progress id="ln-progress" value="0" max="5" aria-label="Questions checked"></progress>
+    <p class="ln-kicker" id="ln-meta"></p>
+    <h2 id="ln-question" tabindex="-1"></h2>
+    <figure id="ln-figure" hidden>
+      <div id="ln-diagram"></div>
+      <button class="ln-small" type="button" id="ln-enlarge" aria-expanded="false">Enlarge diagram</button>
+    </figure>
+    <form id="ln-answer-form">
+      <label for="ln-answer">Your answer</label>
+      <div class="ln-answer-row">
+        <input id="ln-answer" autocomplete="off" spellcheck="false" maxlength="120" required aria-describedby="ln-format">
+        <button class="ln-primary" id="ln-check" type="submit">Check answer</button>
+      </div>
+      <p class="ln-note" id="ln-format"></p>
+    </form>
+    <p class="ln-notice" id="ln-feedback" role="status" hidden></p>
+    <div class="ln-actions">
+      <button type="button" id="ln-hint" aria-expanded="false">Show hint</button>
+      <button type="button" id="ln-solution" aria-expanded="false">Show solution</button>
+      <button type="button" class="ln-primary" id="ln-next" hidden>Next question</button>
+      <button type="button" id="ln-skip">Skip question</button>
+    </div>
+    <p class="ln-notice" id="ln-hint-text" hidden></p>
+    <section class="ln-notice" id="ln-solution-box" aria-label="Worked solution" hidden><strong>Worked solution</strong><ol id="ln-steps"></ol><p id="ln-correct-answer"></p></section>
+  </section>
+  <section class="ln-card" id="ln-result" aria-labelledby="ln-result-heading" hidden>
+    <h2 id="ln-result-heading" tabindex="-1">Your results</h2>
+    <p class="ln-result-score" id="ln-result-score"></p>
+    <p id="ln-result-summary"></p>
+    <div class="ln-actions">
+      <button type="button" class="ln-primary" id="ln-retry">Practise my mistakes</button>
+      <button type="button" id="ln-again">Try a fresh set</button>
+    </div>
+    <div id="ln-recommendations"></div>
+    <details><summary>Review answers</summary><ol id="ln-review"></ol></details>
+  </section>
+  <section class="ln-card" id="ln-downloads" aria-label="Practice tools" hidden>
+    <div class="ln-actions">
+      <details id="ln-export-menu"><summary>Download PDF</summary>
+        <p class="ln-note" id="ln-export-note"></p>
+        <div class="ln-actions">
+          <button type="button" data-export="paper">Question paper</button>
+          <button type="button" data-export="answers">Answer sheet</button>
+          <button type="button" data-export="guide">Marking guide</button>
+          <button type="button" data-export="worked">Worked solutions</button>
+          <button type="button" data-export="report" disabled>Performance report</button>
+        </div>
+      </details>
+      <button type="button" id="ln-restart">Restart practice</button>
+    </div>
+    <p id="ln-export-status" role="status" class="ln-note" hidden></p>
+  </section>
+  <footer class="ln-footer">
+    <p>Original practice, not official ECZ questions. <a href="https://www.edu.gov.zm/wp-content/uploads/2025/04/MATHEMATICS-O-LEVEL-FORMS-1-4.pdf#page=16">Ministry of Education syllabus</a></p>
+    <p>Learnova Zambia · A Dreambolt project.</p>
+  </footer>
+</main>
