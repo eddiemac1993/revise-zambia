@@ -1,0 +1,5 @@
+# Learnova Form 2 Intelligent Practice
+Five starter topics: coordinate geometry, relations and functions, polygons, equations, and distance–time problems. Original practice mapped to [Zambia's Form 2 Mathematics I syllabus](https://www.edu.gov.zm/wp-content/uploads/2025/04/MATHEMATICS-O-LEVEL-FORMS-1-4.pdf#page=23). This is not full syllabus coverage.
+The engine reuses Phase 2 marking, adaptation, rendering, local-only scores and branded PDFs; the Form 2 profile adds ordered-pair answers, equivalent Unicode fractions, and unit support. No new runtime dependencies or server-side generation.
+Run `node form2-intelligent/test.cjs` and `node phase2/engine.test.cjs` from the repository root. The 6,000-check suite recalculates expected answers independently.
+`build.py` assembles static pages from the current published Form 1 assets and the unpatched Form 2 Maths baseline. For live PythonAnywhere, retain an atomic rollback and stage the narrow overlay before deploying; do not sync the whole GitHub tree over the live app.
