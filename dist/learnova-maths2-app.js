@@ -167,7 +167,7 @@ function finish(expired=false){
       const line=document.createElement('p'), tryLink=document.createElement('a'), notes=document.createElement('a');
       tryLink.href='?topic='+encodeURIComponent(id)+'&count=5&difficulty=0';
       tryLink.textContent='Try 5: '+byTopic(id);
-      const slug={coordinate:'straight-lines',functions:'functions',polygons:'polygons',equations:'simultaneous-equations',travel:'distance-time'}[id];
+      const slug={coordinate:'straight-lines',functions:'functions',polygons:'polygons',equations:'simultaneous-equations',travel:'distance-time',velocity:'velocity-time',algebra:'algebra',finance:'compound-interest'}[id];
       notes.textContent='Read notes';notes.href='form-2-maths-'+slug+'-notes.html';
       line.append(tryLink,notes);$('recommendations').append(line);
     }
